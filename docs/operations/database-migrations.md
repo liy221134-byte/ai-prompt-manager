@@ -104,6 +104,19 @@ MCP、数据库密码和 GitHub 自动部署都能改生产库，所以约束不
 
 ## 事实记录
 
+- 2026-12-17：**导入新主题「全栈交付训练」（`docs/learning/topics/fullstack-delivery.yaml`）**。
+  改了什么：纯数据写入，无 DDL。`learning_topics` 新增 1 行（`id='fullstack-delivery'`，`kind='skill'`，
+  `total_hours=84`，`start_date=2026-12-17`，`deadline=2027-03-11`，`level_definition` 按 skill 内置模板补齐）；
+  `learning_modules` 新增 3 行（S1 20h / S2 28h / S3 36h，`in_diagnostic=false`）；
+  `knowledge_points` 新增 6 行（KP-S1-01 … KP-S3-02，对应六道题）。`questions: 0`，没有动
+  `rk-mid-integration` 的任何行。
+  为什么：把 `E:/WB项目集/全栈交付训练/` 的六题阶梯（每周 8h、三阶段、题 01–06）接进 `/learning`，作为第二个主题。
+  谁同意：用户 2026-12-17 在对话中点名「写库吧」（针对本主题包与上述回滚方案）。
+  怎么应用：`node --env-file=.env.local scripts/import-topic-pack.mjs docs/learning/topics/fullstack-delivery.yaml`
+  （未写成迁移文件：这是主题包数据导入，不是结构变更；导入器按 topic.id 幂等 upsert）。
+  回滚：`delete from public.learning_topics where id = 'fullstack-delivery';`（子表 `on delete cascade`）。
+  验完的结果：`learning_topics` 2 行（新增 + 原有 rk-mid-integration）；`learning_modules` 3 行，
+  `order_index` 1–3、`planned_hours` 20/28/36；`knowledge_points` 6 行；脚本返回 `topics:1 modules:3 knowledge_points:6 questions:0`。
 - 2026-10-29（M2.6 · 周节奏）：**应用 `20261029080000_add_goal_phases.sql`，并补记迁移历史**。
   改了什么：`learning_goals` 加一列 `phases jsonb not null default '[]'`，外加一条
   `learning_goals_phases_shape_check`（`jsonb_typeof(phases) = 'array'` 且 `jsonb_array_length <= 8`）

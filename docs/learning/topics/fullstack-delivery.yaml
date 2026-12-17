@@ -1,0 +1,101 @@
+# 全栈交付训练 · 主题包（skill 型个人学习项）
+#
+# 来源：E:/WB项目集/全栈交付训练/（立项 README + 题目总表 + 题 01–06），2026-12-17。
+# 定位：不是考试型题库，是一次「AI 扮客户出题、本人动手交付」的实操训练。
+#   - 三个模块 = 三个阶段（最小闭环 / 工程化 / 独立交付），不是知识章节
+#   - 六个知识点 = 六道题（KP-S1-01 … KP-S3-02）
+#   - kind: skill，阶梯取内置模板（看得懂 / 改得动 / 写得出 / 调得通 / 能设计）
+#   - 纯实操：不带题库（questions 缺省），模块不参与诊断（in_diagnostic: false）
+#   - 过关线在题面里人工逐条判，本包只承接「阶段 + 题 + 工时 + 日期」
+#
+# 工时口径：每周约 8 小时。
+#   阶段一 2–3 周 → 题 01（1 周）+ 题 02（1–2 周）  → 20h
+#   阶段二 3–4 周 → 题 03（1–2 周）+ 题 04（1–2 周）→ 28h
+#   阶段三 4–5 周 → 题 05（1 周）+ 题 06（3–4 周）  → 36h
+#   合计 84h（9–12 周的中位），deadline = start_date + 12 周。
+#
+schema_version: 2.1
+
+topic:
+  id: fullstack-delivery
+  name: 全栈交付训练
+  kind: skill
+  goal: 2027-03-11 前六题过关线全部通过，题 06 有真实用户使用 ≥1 周并留下 ≥3 条反馈
+  deadline: "2027-03-11"
+  start_date: "2026-12-17"
+  total_hours: 84
+
+modules:
+  - id: S1
+    order: 1
+    name: 阶段一 · 最小闭环
+    weight: 0.2381
+    expected_gap: 4
+    planned_hours: 20
+    entry_criteria: 能在浏览器打开自己写的页面，会用命令行进入项目目录
+    exit_criteria: 按题 01、02 过关线交出公网可访问的报名页：手机能提交、库里查得到行、普通角色直调管理接口返回 403
+    common_mistakes:
+      - 数据存在内存、localStorage 或 Excel 里，没落库
+      - 只把按钮藏起来当权限，接口没在服务端校验
+      - 本地和线上连同一个库，测试数据混进线上名单
+    min_project: 一个公网用手机可打开、能提交并落库的单页应用（读书会报名页）
+    in_diagnostic: false
+    note: 2–3 周（每周约 8 小时）；客户为虚拟人物「青禾培训工作室 陈姐」
+
+  - id: S2
+    order: 2
+    name: 阶段二 · 工程化
+    weight: 0.3333
+    expected_gap: 4
+    planned_hours: 28
+    entry_criteria: 自己的报名页已公网可用且数据落库，能跑通题 01、02 过关线
+    exit_criteria: 能讲清一条从页面到接口到表再返回的请求链路（带文件路径与函数名），并完成题 03、04 过关线：备份、迁移对账、回滚演练
+    common_mistakes:
+      - 改线上数据前不备份，也不准备回滚办法
+      - 读别人项目只抄写法，说不清每个文件在链路里干什么
+      - 迁移后不核对行数，旧数据悄悄丢了
+    min_project: 一页《项目拆解》+ 一次带备份、迁移脚本和回滚演练的数据变更
+    in_diagnostic: false
+    note: 3–4 周（每周约 8 小时）
+
+  - id: S3
+    order: 3
+    name: 阶段三 · 独立交付
+    weight: 0.4286
+    expected_gap: 5
+    planned_hours: 36
+    entry_criteria: 能读懂自己的项目链路，并真实跑过一次备份与回滚（题 03、04 过关）
+    exit_criteria: 按题 05、06 过关线交付：能演示坏版本复现、好版本消失；题 06 有真实用户使用 ≥1 周并留下 ≥3 条反馈
+    common_mistakes:
+      - 线上出事靠猜着重写，不先复现和看日志
+      - 范围越做越大，不跟对方确认什么算做完
+      - 上线就结束，不问用户用没用、有没有问题
+    min_project: 一页事故复盘 + 一个真实用户用过 ≥1 周的完整小需求
+    in_diagnostic: false
+    note: 4–5 周（每周约 8 小时）；题 06 为终考，客户是真实的人
+
+knowledge_points:
+  - id: KP-S1-01
+    module_id: S1
+    parent: null
+    name: 题 01 · 最小全栈闭环（表单 → 接口 → 库 → 公网）
+  - id: KP-S1-02
+    module_id: S1
+    parent: null
+    name: 题 02 · 登录与角色权限（服务端校验 + 本地/线上两套库）
+  - id: KP-S2-01
+    module_id: S2
+    parent: null
+    name: 题 03 · 读一个真实项目（请求链路 + 对等改动一处）
+  - id: KP-S2-02
+    module_id: S2
+    parent: null
+    name: 题 04 · 上线后改需求（迁移 + 备份 + 回滚 + 导出）
+  - id: KP-S3-01
+    module_id: S3
+    parent: null
+    name: 题 05 · 线上出事（复现 → 定位 → 最小修复 → 复盘）
+  - id: KP-S3-02
+    module_id: S3
+    parent: null
+    name: 题 06 · 真用户完整交付（需求 → 上线 → 验收 → 一周售后）
