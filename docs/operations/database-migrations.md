@@ -104,6 +104,19 @@ MCP、数据库密码和 GitHub 自动部署都能改生产库，所以约束不
 
 ## 事实记录
 
+- 2026-12-17（补充）：**给 `fullstack-delivery` 主题包补讲义与题库后重导**。
+  改了什么：纯数据写入，无 DDL。`practice_questions` 新增 18 行（id `FS-S1-01` … `FS-S3-06`，
+  `topic_id='fullstack-delivery'`；单选 6 / 判断 6 / 实操 6，每个知识点 3 道），每行都有 `answer` 与 `explanation_md`；
+  `learning_topics` / `learning_modules` / `knowledge_points` 按 topic.id 幂等 upsert，内容不变。
+  6 篇知识点讲义（`knowledge_points[].note`）不进库，只经 `npm run gen:topic-notes` 编译进
+  `src/lib/learning/topic-notes.generated.ts`（讲义 37 → 43 篇）。
+  为什么：用户 2026-12-17 提出「题目内容是否详实、解答是否全面，补充一下数据」——原导入 topics 只有骨架（questions 0、讲义 0）。
+  谁同意：用户 2026-12-17 在对话中指示「补充一下数据」。
+  怎么应用：`node --env-file=.env.local scripts/import-topic-pack.mjs docs/learning/topics/fullstack-delivery.yaml`
+  回滚：`delete from public.practice_questions where topic_id = 'fullstack-delivery';`（其余表内容未变，无需回滚）。
+  验完的结果：`practice_questions` 该主题 18 行、3 类各 6 道、每知识点 3 道、无空 answer/explanation；
+  `rk-mid-integration` 仍有 402 题未动；`npm run check:fast` 912/912 通过。
+
 - 2026-12-17：**导入新主题「全栈交付训练」（`docs/learning/topics/fullstack-delivery.yaml`）**。
   改了什么：纯数据写入，无 DDL。`learning_topics` 新增 1 行（`id='fullstack-delivery'`，`kind='skill'`，
   `total_hours=84`，`start_date=2026-12-17`，`deadline=2027-03-11`，`level_definition` 按 skill 内置模板补齐）；
