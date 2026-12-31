@@ -2,18 +2,21 @@
 #
 # 来源：E:/WB项目集/全栈交付训练/（立项 README + 题目总表 + 题 01–06 及各自参考答案），2026-12-17。
 # 定位：不是考试型题库，是一次「AI 扮客户出题、本人动手交付」的实操训练。
-#   - 三个模块 = 三个阶段（最小闭环 / 工程化 / 独立交付），不是知识章节
-#   - 六个知识点 = 六道题（KP-S1-01 … KP-S3-02），每个知识点带一篇讲义
+#   - 四个模块：阶段零 = 开工准备（前置常识，2026-12-31 补），其余三个 = 三个阶段（最小闭环 / 工程化 / 独立交付）
+#   - 十二个知识点：阶段零 6 块前置常识（KP-S0-01 … KP-S0-06，不单独交作品，过关看在后面题里是否真用上）
+#     + 六道题（KP-S1-01 … KP-S3-02），每个知识点带一篇讲义
 #   - kind: skill，阶梯取内置模板（看得懂 / 改得动 / 写得出 / 调得通 / 能设计）
-#   - 每个知识点 3 道题（1 道单选/判断 + 判断 + 1 道实操），共 18 道；都带答案与解析
+#   - 每个知识点 3 道题（1 道单选 + 1 道判断 + 1 道实操），共 36 道；都带答案与解析；
+#     6 道实操题另附「自检清单」（可逐条打勾）
 #   - 模块不参与诊断（in_diagnostic: false）：纯实操，过关线由人按题面逐条判，
 #     题库存进 practice_questions 供「练习」用，不用于诊断组卷
 #
 # 工时口径：每周约 8 小时。
+#   阶段零 1–2 周 → 6 块前置常识（Git / 环境 / HTTP / SQL / 测试 / 部署）→ 12h
 #   阶段一 2–3 周 → 题 01（1 周）+ 题 02（1–2 周）  → 20h
 #   阶段二 3–4 周 → 题 03（1–2 周）+ 题 04（1–2 周）→ 28h
 #   阶段三 4–5 周 → 题 05（1 周）+ 题 06（3–4 周）  → 36h
-#   合计 84h（9–12 周的中位），deadline = start_date + 12 周。
+#   合计 96h（12 周），deadline = start_date + 12 周。
 #
 schema_version: 2.1
 
@@ -24,13 +27,30 @@ topic:
   goal: 2027-03-11 前六题过关线全部通过，题 06 有真实用户使用 ≥1 周并留下 ≥3 条反馈
   deadline: "2027-03-11"
   start_date: "2026-12-17"
-  total_hours: 84
+  total_hours: 96
 
 modules:
-  - id: S1
+  - id: S0
     order: 1
+    name: 阶段零 · 开工准备
+    weight: 0.125
+    expected_gap: 3
+    planned_hours: 12
+    entry_criteria: 有一台能上网的电脑，愿意敲命令；不需要任何编程基础
+    exit_criteria: 能独立走通一次「改代码 → 本地跑起来 → 提交到 Git → 推到远端」，并说清一次网页请求里前端、后端、数据库各干了什么
+    common_mistakes:
+      - 跳过环境直接抄代码，报错看不懂就重装
+      - 改坏了从没提交过，想退回也退不回
+      - 把密钥写进代码或提交进仓库
+      - 前端报错不打开 DevTools，靠猜
+    min_project: 本地跑起来的一个页面 + 一次带说明的 Git 提交 + 一份 3—5 条的回归自测清单
+    in_diagnostic: false
+    note: 1–2 周（每周约 8 小时）；六块前置常识，不单独交作品，过关看在后面的题里是否真用上
+
+  - id: S1
+    order: 2
     name: 阶段一 · 最小闭环
-    weight: 0.2381
+    weight: 0.2083
     expected_gap: 4
     planned_hours: 20
     entry_criteria: 能在浏览器打开自己写的页面，会用命令行进入项目目录
@@ -44,9 +64,9 @@ modules:
     note: 2–3 周（每周约 8 小时）；客户为虚拟人物「青禾培训工作室 陈姐」
 
   - id: S2
-    order: 2
+    order: 3
     name: 阶段二 · 工程化
-    weight: 0.3333
+    weight: 0.2917
     expected_gap: 4
     planned_hours: 28
     entry_criteria: 自己的报名页已公网可用且数据落库，能跑通题 01、02 过关线
@@ -60,9 +80,9 @@ modules:
     note: 3–4 周（每周约 8 小时）
 
   - id: S3
-    order: 3
+    order: 4
     name: 阶段三 · 独立交付
-    weight: 0.4286
+    weight: 0.375
     expected_gap: 5
     planned_hours: 36
     entry_criteria: 能读懂自己的项目链路，并真实跑过一次备份与回滚（题 03、04 过关）
@@ -76,6 +96,211 @@ modules:
     note: 4–5 周（每周约 8 小时）；题 06 为终考，客户是真实的人
 
 knowledge_points:
+  # ── S0 · 开工准备（KP-S0-01 … KP-S0-06）──────────────────────
+
+  - id: KP-S0-01
+    module_id: S0
+    parent: null
+    name: 前置 01 · Git 与版本控制（提交、分支、回退）
+    note:
+      summary: 给代码拍快照：提交、分支、推送、回退；改坏了能退回任何一个好的版本。
+      body: |
+        ### 要素
+
+        **三个区域**：工作区（你正在改的文件）→ 暂存区（`git add` 挑出这次要提交的改动）→ 仓库历史（`git commit` 存档）。只在工作区改、没 commit 的改动，Git 记不住。
+
+        **四个日常动作**：`git status` 看改了什么 → `git diff` 看具体改哪几行 → `git add <文件>` → `git commit -m "说清改了什么"`。推远端 `git push`，取远端新提交 `git pull`。
+
+        **分支**：`git switch -c fix/xxx` 开一条新分支改，测过再 `git switch main && git merge fix/xxx` 并回主干。`main` 是主干分支名，早期叫 `master`，**是同一个东西的两个名字**；`HEAD` 指向你当前所在的位置。
+
+        **回退两板斧**：没提交的改动用 `git restore <文件>` 丢弃；已经提交的用 `git revert <提交号>` 生成一个反向提交（不改历史，安全）。`git reset --hard` 会永久丢掉未提交的改动，没确认前别用。
+
+        **什么不该进仓库**：`.env*`（密钥）、`node_modules/`（依赖包）、`.next/`（构建产物）、本地数据库文件，统一写进 `.gitignore`。判据：含密钥或只属于这台机器的文件，一律不进 Git。
+
+        **为什么这题必须补**：题 05 过关线要「坏版本能复现、好版本现象消失」，靠的就是切换提交或回退，不是现场手动改回去。
+
+        ### 例题
+
+        你把接口改坏了、线上报错，最稳妥的恢复方式是？
+        A. 照着记忆把每一行手工改回去
+        B. 用 `git revert` 回到上一个好的提交，验证恢复后再修
+        C. 删掉仓库重新 clone，再凭记忆重写
+        D. 把数据库回滚
+
+        **答案 B。** 已提交的代码随时能退回；手工改回去不可靠，删仓库会丢历史，数据库回滚解决不了代码错误。
+
+        ### 怎么考
+
+        题 05 交卷要能当场演示「切到坏版本复现 → 切回好版本现象消失」；答辩会问「怎么保证改坏了能退回去」「为什么密钥不能进 Git」「main 和 master 什么关系」。
+
+        高频失分点：从不提交、改坏了退不回；用 `reset --hard` 清掉没备份的改动；把 `.env.local` 提交进仓库。
+
+  - id: KP-S0-02
+    module_id: S0
+    parent: null
+    name: 前置 02 · 命令行与本地环境（把项目跑起来）
+    note:
+      summary: 在终端里把项目跑起来：cd 进目录、npm install 装依赖、配 .env、npm run dev 起服务。
+      body: |
+        ### 要素
+
+        **终端五个基本动作**：`pwd` 我在哪 → `ls` 这里有什么 → `cd 目录` 进去 → `cd ..` 回上一级 → 按 `Ctrl+C` 停掉正在跑的服务。Windows 上用 Git Bash。
+
+        **把前端项目跑起来四步**：
+        1. 装 Node.js（LTS 版本，用 `node -v` 确认版本）；
+        2. 在项目根目录执行 `npm install`，把依赖装进 `node_modules/`（这个目录不进 Git）；
+        3. 复制 `.env.example` 为 `.env.local`，按说明填上数据库地址与密钥；
+        4. `npm run dev` 起本地服务，浏览器打开终端里提示的地址（通常 `http://localhost:3000`）。
+
+        **package.json 是项目总控**：`dependencies` 登记依赖，`scripts` 登记命令；`npm run dev`、`npm run build`、`npm test` 都是执行里面写好的那一行。
+
+        **环境变量规矩**：以 `NEXT_PUBLIC_` 开头的会打进浏览器端，只能放公开信息；`service_role` key 这类服务端密钥绝不能加这个前缀，也不进 git。
+
+        **报错先读最后几行**：`Cannot find module` = 没装依赖；`EADDRINUSE` = 端口被占用；`Missing ... env` = 环境变量没配。
+
+        ### 例题
+
+        `npm install` 后 `npm run dev`，浏览器打开报 500，终端提示缺少 `NEXT_PUBLIC_SUPABASE_URL`。第一步做什么？
+
+        **答**：检查项目根目录有没有 `.env.local`、变量名是否一字不差；改完**重启** `npm run dev`（环境变量只在启动时读一次）。不是先去改业务代码。
+
+        ### 怎么考
+
+        题 01 的入口条件就是「能在终端进项目目录、把页面跑起来」；答辩会问「node_modules 为什么没进 Git」「NEXT_PUBLIC_ 前缀意味着什么」。
+
+        高频失分点：看不懂终端报错就重装环境；密钥加了 `NEXT_PUBLIC_` 前缀；改了环境变量不重启服务。
+
+  - id: KP-S0-03
+    module_id: S0
+    parent: null
+    name: 前置 03 · 一次网页请求（HTTP / JSON / 前后端）
+    note:
+      summary: 浏览器发请求、服务器回响应：方法、状态码、JSON 看懂，就会用 DevTools 查问题。
+      body: |
+        ### 要素
+
+        **前端 / 后端 / 数据库**：前端跑在浏览器里（页面、按钮、`fetch` 发请求）；后端跑在服务器上（接口、校验、写库）；数据库负责把数据存下来。一次提交 = 页面 → 请求 → 接口 → 数据表 → 返回刷新。
+
+        **一次请求看五样**：方法（`GET` 读 / `POST` 新建 / `PUT`·`PATCH` 改 / `DELETE` 删）、地址（如 `/api/registrations`）、请求体（JSON）、状态码、响应体（JSON）。
+
+        **状态码记这几个**：200 成功；301/302 重定向；400 参数不对；401 没登录；403 登录了但没权限；404 资源不存在；409 冲突（如重复报名）；500 服务端代码出错。**401 和 403 别混**：401 = 你是谁我不知道，403 = 我知道你是谁，但你不能干这个。
+
+        **JSON**：前后端传数据的通用格式。键和字符串用双引号，形如 `{"name":"张三","phone":"13800000000"}`。
+
+        **fetch 的坑**：接口返回 404 / 500 **不会**让 fetch 抛异常，必须自己检查 `res.ok`；只有网络断了才进 `catch`。所以「页面提示成功」不等于「库里真写进去了」。
+
+        **DevTools（F12）**：Elements 看页面结构与样式，Console 看前端报错，**Network 看每次请求的方法、状态码、请求体、响应体**——排障第一站。
+
+        ### 例题
+
+        点提交后列表没变化，Network 里有一条 `POST /api/registrations` 返回 `409`，说明什么？
+
+        **答**：请求已经发到服务端，服务端判定冲突——最常见是重复报名触发了唯一约束。页面应把 409 的意思（「已经报过名了」）提示出来，而不是当成功处理。
+
+        ### 怎么考
+
+        题 01 / 02 要用状态码讲清权限（401 vs 403）和防重（409）；题 05 第一分钟就是看 Network。答辩会问「前端校验和服务端校验有什么区别」。
+
+        高频失分点：状态码混用；不检查 `res.ok`；把「页面弹了成功」当成落库成功。
+
+  - id: KP-S0-04
+    module_id: S0
+    parent: null
+    name: 前置 04 · SQL 与表基础（查、插、改、加列、约束）
+    note:
+      summary: 会读会写最基本的 SQL：查插改删、加列，以及主键、唯一、非空默认值这些约束。
+      body: |
+        ### 要素
+
+        **四句最常用**：
+        - 查：`select * from registrations order by created_at desc;`
+        - 插：`insert into registrations (name, phone) values ('张三', '13800000000');`
+        - 改：`update registrations set party_size = 2 where id = 1;`
+        - 删：`delete from registrations where id = 1;`——**`where` 不能丢，丢了就是清全表**。
+
+        **约束是最后防线**：主键 `id bigserial primary key`；非空 `not null`；唯一 `unique(phone)`；范围 `check (party_size between 1 and 10)`；默认值 `default now()` / `default 1`。
+
+        **加列要可重复执行**：`alter table public.registrations add column if not exists party_size integer not null default 1 check (party_size between 1 and 10);`。`if not exists` 让脚本能重跑；`default` 让老数据有业务含义，没有默认值时，已有数据的表加非空列会直接失败。
+
+        **对账与看性能**：迁移前后 `select count(*) from registrations;` 应相等；`explain analyze <查询>` 里出现 `Seq Scan` 表示全表扫描，数据一多就慢，常见原因是缺索引或 `like '%xx%'` 用不上索引。
+
+        ### 例题
+
+        表里已有 50 条报名，执行 `alter table registrations add column party_size integer not null;` 为什么会报错？
+
+        **答**：已有行在新列上会取到 null，违反非空约束。应带 `default 1`（默认只来本人），或分三步：先加可空列 → 回填 → 再设非空。
+
+        ### 怎么考
+
+        题 01 要交建表 SQL，题 04 要交迁移 SQL 与对账结果；答辩会问「update 忘写 where 会怎样」「default 1 为什么必须有」「Seq Scan 什么意思」。
+
+        高频失分点：update / delete 忘写 where；表只在云端控制台手点建、SQL 不进仓库；迁移不留默认值。
+
+  - id: KP-S0-05
+    module_id: S0
+    parent: null
+    name: 前置 05 · 测试与回归怎么测（手工用例 + curl + 证据）
+    note:
+      summary: 交卷前照过关线逐条自测：手工用例、curl 复测接口、回归旧功能，结果留证据。
+      body: |
+        ### 要素
+
+        **测试不是「我觉得没问题」**，是照过关线逐条做一遍并留下证据：截图、状态码、库里查到的行、日志原文。
+
+        **三层测法**：
+        1. **页面测**：手机和电脑各走一遍正常流和异常流；
+        2. **接口测**：`curl -i -X POST http://localhost:3000/api/registrations -H "Content-Type: application/json" -d '{"name":"张三","phone":"13800000000"}'`，看状态码和响应体；带上登录 cookie 复测权限；
+        3. **数据测**：去库里 `select` 核对，不是只看页面提示。
+
+        **异常路径比正常路径更重要**：空字段、手机号格式错、重复提交、未登录、越权、直接改 URL 里的 id。
+
+        **回归**：改完新东西，把**旧过关线**再测一遍。固定一份「回归清单」，每次发版前照着勾。自动化以后再说——同一件事手工测到第三遍，再考虑写成脚本。
+
+        ### 例题
+
+        题 02 改完权限，只测了「管理员能删」，能交卷吗？
+
+        **答**：不能。至少还要测：录入员直调删除接口返回 403、未登录返回 401、管理员能删且列表少一行、题 01 的报名与查重仍正常——旧过关线必须回归。
+
+        ### 怎么考
+
+        题 05 要求把「坏版本复现、好版本消失」当场演示，这就是回归能力的验收；答辩会问「你怎么证明测过了」「回归清单在哪」。
+
+        高频失分点：只测正常路径；只看页面不查库；改完不回归旧功能。
+
+  - id: KP-S0-06
+    module_id: S0
+    parent: null
+    name: 前置 06 · 部署三件套（GitHub / Vercel / Supabase）
+    note:
+      summary: 把项目推上公网：代码进 GitHub，Vercel 构建部署，Supabase 存数据，环境变量在平台后台配。
+      body: |
+        ### 要素
+
+        **三个角色**：GitHub 存代码（远端仓库）；Vercel 拉代码、跑 `npm run build`、发布成公网地址；Supabase 提供云端 PostgreSQL 数据库与登录。**换别的平台也是这三件事：代码在哪、谁构建发布、数据在哪。**
+
+        **一条主线**：本地改完 → `git add` / `git commit` → `git push` → Vercel 自动构建部署 → 打开公网地址验收。构建失败就不发布，去部署日志里看原因。
+
+        **环境变量在两处配**：本机 `.env.local`；线上在 Vercel 项目设置的 Environment Variables 里。两边各连各的库，本地测试数据不进线上。
+
+        **构建 ≠ 运行**：`npm run build` 把源码打成上线产物（编译、压缩、类型检查）；`npm run start` 用产物起服务；`npm run dev` 是开发模式，不能直接拿去上线。
+
+        **上线后先验收再交付**：用手机打开公网地址走一遍主流程；动线上数据前先备份；代码出问题用 `git revert` 或部署平台退回上一版。
+
+        ### 例题
+
+        本地一切正常，部署到 Vercel 后打开页面 500。最先查什么？
+
+        **答**：先看 Vercel 的部署日志和函数日志，最常见是线上环境变量没配或配错，其次是构建报错被忽略；不要先怀疑代码逻辑。
+
+        ### 怎么考
+
+        题 01 过关线要求公网手机可开可提交、库里查得到行；题 04 要备份与回滚演练；题 06 要真用户用满一周。答辩会问「本地和线上怎么保证不串」「部署失败在哪看日志」。
+
+        高频失分点：把 `.env.local` 提交进仓库；本地和线上共用一个库；改了环境变量不重新部署。
+
+  # ── S1 · 最小闭环（KP-S1-01 / KP-S1-02）──────────────────────
+
   - id: KP-S1-01
     module_id: S1
     parent: null
@@ -365,6 +590,12 @@ questions:
       2. 防重三层：前端提交中禁用按钮（只改善体验）；接口捕获唯一冲突返回 409 +「已经报过名了」而不是 500；数据库唯一约束是最终防线。
       3. 密钥：`NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` 可出现在前端（受 RLS 约束）；`SUPABASE_SERVICE_ROLE_KEY` 只能待在服务端，不进前端、不进 git。
 
+      **自检清单（做完逐条打勾）**：
+      - □ 建表 SQL 有主键、非空、默认时间和唯一约束
+      - □ 能说清前端 / 接口 / 数据库三层防重各做什么
+      - □ 明确 anon key 可前端、service_role key 只服务端且不进 git
+      - □ 实打实提交两次，库里只有一行
+
       **失分点**：只有前端禁用；没有默认时间或时间用字符串；把 service_role key 写进 `NEXT_PUBLIC_` 变量。
     source: manual
 
@@ -435,6 +666,13 @@ questions:
       1. 问题：权限只在前端隐藏按钮；服务端接口不查身份、不查角色、不查归属。
       2. 修法：接口内先取服务端会话（`auth.getUser()`），无会话 → 401；查 `profiles.role`，非管理员 → 403；若允许本人删除，还要 `eq('id', id).eq('created_by', user.id)` 并检查实际影响行数，为 0 返回 403 / 404。
       3. 验证：用录入员登录态的 cookie 再执行同一条 curl，应返回 403；管理员执行同一条应成功；把按钮改回显示，录入员依然删不了。
+
+      **自检清单（做完逐条打勾）**：
+      - □ DELETE 接口先取服务端会话（无会话 → 401）
+      - □ 接口里查角色，非管理员 → 403
+      - □ 校验归属并检查受影响行数
+      - □ 用录入员 cookie 重调返回 403，管理员调成功
+      - □ 把删除按钮改回显示，录入员依然删不了
 
       **失分点**：答案里写「把按钮藏好」「前端判断角色」——前端判断永远不算权限。
     source: manual
@@ -518,6 +756,12 @@ questions:
 
       对等改动示例：读到对方统一用 `{ error: { code, message } }` 返回错误，自己把接口错误格式也统一，并回归题 01/02 过关线。
 
+      **自检清单（做完逐条打勾）**：
+      - □ 五个环节都写了真实文件路径
+      - □ 函数名能在编辑器里找到，不是编的
+      - □ 输入 → 输出对得上（表单值 → 请求体 → 参数 → 新行 → 页面状态）
+      - □ 对等改动小到能回归，且已回归旧过关线
+
       **失分点**：路径写不出来或函数名编造、跳过返回渲染、对等改动选成「重写鉴权」这种大工程。
     source: manual
 
@@ -595,6 +839,13 @@ questions:
       3. 对账：迁移前后 `select count(*) from registrations` 相等；抽查 3 条旧数据内容未变；新提交能填 3 人且落库为 3；老数据为 1。
       4. 回滚：`alter table public.registrations drop column party_size;` 或从备份恢复；演练要真的恢复一次并说明恢复了什么、在哪个环境演练。
       5. 导出：CSV 加 UTF-8 BOM（防 Excel 乱码），字段 姓名 / 电话 / 人数 / 报名时间；导出接口校验管理员（题目 02 的权限不能丢）；最后用 Excel 真打开检查。
+
+      **自检清单（做完逐条打勾）**：
+      - □ 备份文件名带日期，并写了存放路径和恢复命令
+      - □ 迁移 SQL 带 if not exists / default / check，能重复执行
+      - □ 迁移前后 count(*) 相等，并抽查 3 条旧数据
+      - □ 在临时环境真做过一次回滚恢复
+      - □ 导出 CSV 用 Excel 打开中文不乱码，导出接口仅管理员可调
 
       **失分点**：迁移脚本无 `if not exists` / 无默认值；只写回滚步骤没演练；导出接口未鉴权。
     source: manual
@@ -676,6 +927,13 @@ questions:
       3. 复盘六件：现象一句话 / 复现步骤 / 定位过程（引用日志原文或截图，按时间线）/ 根因一句话 / 最小修复（文件:行）/ 防复发一条（索引 + 慢查询日志/超时告警）。
       4. 回归题 01/02/04 过关线；并演示坏版本能复现、好版本现象消失。
 
+      **自检清单（做完逐条打勾）**：
+      - □ 定位过程按时间线写了「看了什么、看到什么」
+      - □ 根因一句话能对应到具体文件与 SQL
+      - □ 最小修复只改一处，并写明文件:行号
+      - □ 复盘六件齐全（现象 / 复现 / 定位 / 根因 / 最小修复 / 防复发）
+      - □ 回归题 01/02/04 过关线，坏版本能复现、好版本现象消失
+
       **失分点**：定位过程没写「看了什么、看到什么」；一说慢了就直接说「加机器」；修完不回归。
     source: manual
 
@@ -750,5 +1008,433 @@ questions:
       2. 确认方式：把验收单发给对方，对方回复「可以/确认」的文字或截图留档。
       3. 估时复盘：写具体数字和步骤，例如「估 2 周，实际 3.5 周；偏差最大的是验收修改（估 2 天实际 6 天）；原因是对方看到实物才提出字段变更；下次估法：验收标准先给示例数据确认」。只写「差不多准」不合格。
 
+      **自检清单（做完逐条打勾）**：
+      - □ 验收单里「做什么 / 不做什么」各 2–3 条
+      - □ 「什么算做完」能当场演示判对错，不写「好用、稳定」
+      - □ 对方确认的文字或截图已留档
+      - □ 估时复盘有具体数字，并指出误差最大的那一步
+      - □ 交付总结写明出问题找谁、响应时间
+
       **失分点**：验收标准写「好用、稳定」这种不可判词；不写「不做什么」；估时只算开发漏掉部署/等待/返工。
+    source: manual
+
+  # ── S0 · 开工准备（KP-S0-01 … KP-S0-06，2026-12-31 补）──────────
+
+  - id: FS-S0-01
+    module_id: S0
+    kp_id: KP-S0-01
+    category: 全栈交付·S0 开工准备
+    type: 单选
+    difficulty: easy
+    level: 1
+    title: 改坏了代码，最稳妥的恢复方式
+    body_md: |
+      你把接口改坏了、线上报错。最稳妥的恢复方式是？
+    options:
+      - 照着记忆把每一行手工改回去
+      - 用 git revert 回到上一个好的提交，验证恢复后再修
+      - 删掉仓库重新 clone，再凭记忆重写
+      - 把数据库回滚
+    answer: "B"
+    explanation_md: |
+      **答案 B。** 已提交的代码随时能退回：`git revert <提交号>` 生成一个反向提交，不改历史、可追溯。
+
+      手工改回去不可靠（容易漏行）；删仓库会丢历史与分支；数据库回滚解决不了代码错误。没提交过的改动用 `git restore <文件>` 丢弃。
+    source: manual
+
+  - id: FS-S0-02
+    module_id: S0
+    kp_id: KP-S0-01
+    category: 全栈交付·S0 开工准备
+    type: 判断
+    difficulty: easy
+    level: 2
+    title: 密钥提交后马上删掉是否就没事
+    body_md: |
+      判断下列说法是否正确：
+
+      把 `.env.local` 提交进 Git 后，下一次提交把它删掉、再改掉密钥，就安全了。
+    options:
+      - 正确
+      - 错误
+    answer: "B"
+    explanation_md: |
+      **错误。** Git 会保留全部历史，从旧提交里照样能把密钥翻出来；公开仓库上几分钟就会被扫走。
+
+      正确做法：`.env*` 写进 `.gitignore`（只放行 `.env.example`）；已经提交的密钥要**立刻去平台作废重签**，光删文件不够。
+    source: manual
+
+  - id: FS-S0-03
+    module_id: S0
+    kp_id: KP-S0-01
+    category: 全栈交付·S0 开工准备
+    type: 实操
+    difficulty: medium
+    level: 3
+    title: 写出分支修改、合并与回退的命令序列
+    body_md: |
+      用 Git 完成一次「在分支上改一处、测过后合并回主干」，并说明改坏了怎么退：
+
+      1. 从主干开分支、提交改动、合并回 `main` 的完整命令（按顺序写）；
+      2. 改动还没提交就发现改坏了，怎么退；
+      3. 已经提交并发现改坏了，怎么退。
+    options: []
+    answer: "git switch -c fix/xxx → 改代码 → git add <文件> → git commit -m \"说明\" → 测过 → git switch main → git merge fix/xxx → git push；未提交用 git restore <文件> 丢弃；已提交用 git revert <提交号> 生成反向提交"
+    explanation_md: |
+      **参考要点**：
+
+      1. 开分支与合并：`git switch -c fix/xxx` → `git add <文件>` → `git commit -m "fix: ..."` → 本地跑通 → `git switch main` → `git merge fix/xxx` → `git push`。
+      2. 未提交的改动：`git restore <文件>` 丢弃（`git status` 能先看改了什么）。
+      3. 已提交的改动：`git revert <提交号>` 生成一个反向提交再 push；不要用 `git reset --hard` 清掉未备份的改动。
+      4. 说明 `main` 是主干分支名（旧称 `master`，同一含义）。
+
+      **失分点**：全程只在 `main` 上改；把 `git reset --hard` 当万能回退。
+    source: manual
+
+  - id: FS-S0-04
+    module_id: S0
+    kp_id: KP-S0-02
+    category: 全栈交付·S0 开工准备
+    type: 单选
+    difficulty: easy
+    level: 1
+    title: npm run dev 报 Cannot find module，第一步
+    body_md: |
+      拉下项目后执行 `npm run dev`，终端报 `Cannot find module ...`。第一步该做什么？
+    options:
+      - 重装操作系统
+      - 在项目根目录执行 npm install 装依赖
+      - 直接改业务代码
+      - 换一个端口再试
+    answer: "B"
+    explanation_md: |
+      **答案 B。** `Cannot find module` 表示依赖没装或没装全。`node_modules/` 不进 Git，clone 下来必须先在项目根目录 `npm install`，再 `npm run dev`。
+
+      报错先读最后几行：`EADDRINUSE` 才是端口被占用，`Missing ... env` 是环境变量没配。
+    source: manual
+
+  - id: FS-S0-05
+    module_id: S0
+    kp_id: KP-S0-02
+    category: 全栈交付·S0 开工准备
+    type: 判断
+    difficulty: easy
+    level: 2
+    title: 改了 .env.local 不重启是否生效
+    body_md: |
+      判断下列说法是否正确：
+
+      改了 `.env.local` 里的环境变量后，正在跑的 `npm run dev` 会自动读到新值，不用重启；线上也一样。
+    options:
+      - 正确
+      - 错误
+    answer: "B"
+    explanation_md: |
+      **错误。** 环境变量在进程启动时读入：本地要停掉再重新 `npm run dev`；线上在 Vercel 后台改完要**重新部署**才生效。
+
+      另一个高频问题：以 `NEXT_PUBLIC_` 开头的变量会被打进浏览器端，服务端密钥不能用这个前缀。
+    source: manual
+
+  - id: FS-S0-06
+    module_id: S0
+    kp_id: KP-S0-02
+    category: 全栈交付·S0 开工准备
+    type: 实操
+    difficulty: medium
+    level: 3
+    title: 写出把项目跑起来的四步与环境变量规矩
+    body_md: |
+      写出你从零把一个 Next.js + Supabase 项目在本地跑起来的四步，并说明：
+
+      1. `.env.local` 里该放什么、从哪来；
+      2. 为什么 `service_role` key 不能放进 `NEXT_PUBLIC_` 变量。
+    options: []
+    answer: "装 Node.js → 项目根目录 npm install → 复制 .env.example 为 .env.local 并填 Supabase 地址与 anon key → npm run dev 打开本地地址；.env.local 放数据库地址与公开 anon key（服务端密钥另放服务端环境变量）；NEXT_PUBLIC_ 前缀会打进浏览器端，service_role 能绕过 RLS，泄漏等于数据库裸奔"
+    explanation_md: |
+      **参考要点**：
+
+      1. 四步：装 Node.js（`node -v` 确认）→ 根目录 `npm install` → 复制 `.env.example` 为 `.env.local` 并填入 Supabase URL / anon key → `npm run dev`，打开终端提示的本地地址。
+      2. `.env.local` 放数据库地址与公开 key；`SUPABASE_SERVICE_ROLE_KEY` 只放服务端（本地也是服务端变量，不进 `NEXT_PUBLIC_`）。`.env*` 在 `.gitignore` 里。
+      3. `NEXT_PUBLIC_` 会被打进前端 bundle，任何人打开浏览器都能看到；`service_role` key 绕过 RLS，绝不能出现在前端。
+
+      **失分点**：把密钥写进代码；不知道 `.env.example` 是模板；改了 env 不重启。
+    source: manual
+
+  - id: FS-S0-07
+    module_id: S0
+    kp_id: KP-S0-03
+    category: 全栈交付·S0 开工准备
+    type: 单选
+    difficulty: easy
+    level: 1
+    title: 接口返回 500 时 fetch 的表现
+    body_md: |
+      前端用 `fetch` 调接口，服务端返回 500。下面说法正确的是？
+    options:
+      - fetch 会自动抛异常进入 catch
+      - 必须检查 res.ok（或 res.status），否则会把失败当成功
+      - 页面照样显示成功没有关系
+      - 500 表示请求参数不对
+    answer: "B"
+    explanation_md: |
+      **答案 B。** `fetch` 只在网络失败时抛异常，HTTP 4xx / 5xx 仍然会正常返回一个 Response，需要自己看 `res.ok` 或 `res.status`。
+
+      400 才是参数不对；500 是服务端代码出错，应看服务端日志。
+    source: manual
+
+  - id: FS-S0-08
+    module_id: S0
+    kp_id: KP-S0-03
+    category: 全栈交付·S0 开工准备
+    type: 判断
+    difficulty: easy
+    level: 2
+    title: 403 表示未登录吗
+    body_md: |
+      判断下列说法是否正确：
+
+      接口返回 403，说明用户没有登录。
+    options:
+      - 正确
+      - 错误
+    answer: "B"
+    explanation_md: |
+      **错误。** 401 = 未认证（没登录、session 失效）；403 = 已认证但没权限（登录了，但角色或归属不允许）。
+
+      权限设计里这条常考：未登录访问管理接口返回 401；录入员登录后直调管理员接口返回 403。
+    source: manual
+
+  - id: FS-S0-09
+    module_id: S0
+    kp_id: KP-S0-03
+    category: 全栈交付·S0 开工准备
+    type: 实操
+    difficulty: medium
+    level: 3
+    title: 写一条 curl 并判断 200/409/500 各看哪里
+    body_md: |
+      要提交一条报名：`POST /api/registrations`，请求体 `{"name":"张三","phone":"13800001111"}`。
+
+      1. 写出本机 `http://localhost:3000` 上的 curl 命令；
+      2. 分别说明返回 200、409、500 代表什么、下一步看哪里。
+    options: []
+    answer: "curl -i -X POST http://localhost:3000/api/registrations -H \"Content-Type: application/json\" -d '{\"name\":\"张三\",\"phone\":\"13800001111\"}'；200 成功且库里应有新行；409 冲突（重复报名/唯一约束）；500 服务端代码出错，去看服务端终端日志或部署平台函数日志"
+    explanation_md: |
+      **参考要点**：
+
+      1. 命令：`curl -i -X POST http://localhost:3000/api/registrations -H "Content-Type: application/json" -d '{"name":"张三","phone":"13800001111"}'`。`-i` 用来同时看到状态码与响应头。
+      2. 200：成功，去库里 `select` 确认有新行；409：冲突（手机号已报名），页面要给出提示；500：服务端异常，看服务端日志里的报错栈。
+      3. 排查顺序：先看状态码与响应体，再看日志，最后定位代码。
+
+      **失分点**：命令漏了 `Content-Type: application/json`；只看状态码不查库；500 去改前端。
+    source: manual
+
+  - id: FS-S0-10
+    module_id: S0
+    kp_id: KP-S0-04
+    category: 全栈交付·S0 开工准备
+    type: 单选
+    difficulty: easy
+    level: 1
+    title: 有数据的表加非空列报错，正确修法
+    body_md: |
+      表里已有 50 条数据，执行 `alter table registrations add column party_size integer not null;` 报错。正确修法是？
+    options:
+      - 改成 `add column party_size integer not null default 1`
+      - 删表重建
+      - 把 50 条数据手工抄到 Excel
+      - 不用改表，直接上线
+    answer: "A"
+    explanation_md: |
+      **答案 A。** 已有行在新列上取到 null，违反 `not null`。带 `default 1`（默认只来本人）即可通过，且老数据有业务含义。
+
+      删表丢数据；手工抄走不算落库。迁移还要加 `if not exists` 以便重复执行。
+    source: manual
+
+  - id: FS-S0-11
+    module_id: S0
+    kp_id: KP-S0-04
+    category: 全栈交付·S0 开工准备
+    type: 判断
+    difficulty: easy
+    level: 2
+    title: update 忘写 where 会怎样
+    body_md: |
+      判断下列说法是否正确：
+
+      执行 `update registrations set party_size = 2;` 只会把 id 为 1 的那条记录改成 2。
+    options:
+      - 正确
+      - 错误
+    answer: "B"
+    explanation_md: |
+      **错误。** 没有 `where` 的 `update` 会改**全表每一行**；`delete` 同理，会清空整张表。这是线上事故的经典来源。
+
+      写 update / delete 前先想好 `where`，执行前先用同条件的 `select count(*)` 确认影响范围。
+    source: manual
+
+  - id: FS-S0-12
+    module_id: S0
+    kp_id: KP-S0-04
+    category: 全栈交付·S0 开工准备
+    type: 实操
+    difficulty: medium
+    level: 3
+    title: 写三条 SQL：查询、幂等加列、迁移对账
+    body_md: |
+      写出下面三条 SQL：
+
+      1. 查 `registrations` 表最近 10 条报名的姓名和手机号（按时间倒序）；
+      2. 给表加 `party_size` 字段（1–10 的整数，默认 1，可重复执行）；
+      3. 迁移前后各跑一次的对账语句。
+    options: []
+    answer: "select name, phone from registrations order by created_at desc limit 10; alter table public.registrations add column if not exists party_size integer not null default 1 check (party_size between 1 and 10); select count(*) from registrations;"
+    explanation_md: |
+      **参考要点**：
+
+      1. 查询：`select name, phone from registrations order by created_at desc limit 10;`
+      2. 加列：`alter table public.registrations add column if not exists party_size integer not null default 1 check (party_size between 1 and 10);`——`if not exists` 可重跑，`default 1` 让老数据有值，`check` 限制范围。
+      3. 对账：`select count(*) from registrations;` 迁移前后结果应相等，并抽查 3 条旧数据内容未变。
+
+      **失分点**：update / delete 不写 where；加列不带 default；只在控制台手点、SQL 没进仓库。
+    source: manual
+
+  - id: FS-S0-13
+    module_id: S0
+    kp_id: KP-S0-05
+    category: 全栈交付·S0 开工准备
+    type: 单选
+    difficulty: easy
+    level: 1
+    title: 改完权限只测管理员能删，能交卷吗
+    body_md: |
+      题 02 改完权限，只测了「管理员能删」，可以交卷吗？
+    options:
+      - 可以，主流程通了就行
+      - 不行，还要测录入员直调返回 403、未登录返回 401，并回归题 01 的报名与查重
+      - 可以，录一段视频就行
+      - 等真实用户发现再说
+    answer: "B"
+    explanation_md: |
+      **答案 B。** 过关线要求的是权限在服务端被真正挡住，证据是录入员 cookie 直调返回 403、未登录 401，且旧功能没被改坏。
+
+      只测正常路径等于没测。测试要按过关线逐条留下证据。
+    source: manual
+
+  - id: FS-S0-14
+    module_id: S0
+    kp_id: KP-S0-05
+    category: 全栈交付·S0 开工准备
+    type: 判断
+    difficulty: easy
+    level: 2
+    title: 只测正常路径够不够
+    body_md: |
+      判断下列说法是否正确：
+
+      只要正常流程走通，异常输入（空字段、手机号格式错、重复提交）用户可以自己避免，不用专门测。
+    options:
+      - 正确
+      - 错误
+    answer: "B"
+    explanation_md: |
+      **错误。** 异常路径恰恰是线上最容易出问题的地方：非法手机号入库、重复提交产生两条、未登录还能调接口、越权看到别人数据。
+
+      每条过关线里的「非法输入被拒」「重复提交不产生两条」「普通角色被拒」都要实测并留证据。
+    source: manual
+
+  - id: FS-S0-15
+    module_id: S0
+    kp_id: KP-S0-05
+    category: 全栈交付·S0 开工准备
+    type: 实操
+    difficulty: medium
+    level: 3
+    title: 为题 02 列 5 条回归测试用例
+    body_md: |
+      为题 02（登录与角色权限）写 5 条回归测试用例，每条写清「操作 + 预期结果」，并注明各自覆盖哪条过关线。
+    options: []
+    answer: "①未登录直调管理接口 → 401；②录入员登录后直调 DELETE 管理接口 → 403 且记录还在；③管理员登录删除 → 200 且列表少一行；④提交非法手机号 → 400 且库里无非法行；⑤题 01 报名仍可提交、重复提交被拒（409）且库里只有一行"
+    explanation_md: |
+      **参考要点**：
+
+      1. 未登录访问全量名单 / 管理接口 → 401。
+      2. 录入员用自己登录态（cookie）直调管理员删除接口 → 403，且记录仍存在。
+      3. 管理员删除一条 → 成功，列表少一行。
+      4. 提交空字段或非法手机号 → 400 + 人话提示，库里不落非法行。
+      5. 回归题 01：正常提交成功落库；同手机号再次提交不产生第二行（409 或明确提示）。
+
+      每条都要能说出覆盖哪条过关线；改完代码后照这份清单逐条重跑。
+
+      **失分点**：只写「测试登录」「测试权限」这种没法判对错的条目。
+    source: manual
+
+  - id: FS-S0-16
+    module_id: S0
+    kp_id: KP-S0-06
+    category: 全栈交付·S0 开工准备
+    type: 单选
+    difficulty: easy
+    level: 1
+    title: 本地正常、线上 500，最先查什么
+    body_md: |
+      本地一切正常，部署到 Vercel 后打开页面报 500。最先查什么？
+    options:
+      - 重写业务代码
+      - 看 Vercel 部署日志 / 函数日志，核对线上环境变量是否配齐
+      - 重启数据库
+      - 清除浏览器缓存
+    answer: "B"
+    explanation_md: |
+      **答案 B。** 本地正常线上不通，最常见的是线上环境变量没配或配错，其次是构建报错被忽略。
+
+      排查顺序：部署日志看构建是否成功 → 函数日志看报错栈 → 核对 Environment Variables 名字与值 → 重新部署。
+    source: manual
+
+  - id: FS-S0-17
+    module_id: S0
+    kp_id: KP-S0-06
+    category: 全栈交付·S0 开工准备
+    type: 判断
+    difficulty: easy
+    level: 2
+    title: 本地与线上共用一个库最省事吗
+    body_md: |
+      判断下列说法是否正确：
+
+      本地开发直接连线上数据库最省事，测试数据顺便让客户看看也没关系。
+    options:
+      - 正确
+      - 错误
+    answer: "B"
+    explanation_md: |
+      **错误。** 本地必须在自己的库上折腾：测试数据会混进客户名单、删改会破坏线上真实数据、改表结构可能直接把线上搞挂。
+
+      正确做法：本地 `.env.local` 与线上 Vercel 环境变量各连各的库，两套数据互不串。
+    source: manual
+
+  - id: FS-S0-18
+    module_id: S0
+    kp_id: KP-S0-06
+    category: 全栈交付·S0 开工准备
+    type: 实操
+    difficulty: medium
+    level: 3
+    title: 写出上线验收四步与回滚方式
+    body_md: |
+      代码改好了，准备上线。写出：
+
+      1. 从本地提交到公网可访问的主线步骤；
+      2. 上线后在公网地址上至少做哪三步验收；
+      3. 上线后发现严重问题，怎么回滚。
+    options: []
+    answer: "git add/commit/push 到 main → Vercel 自动构建部署并成功 → 手机打开公网地址提交一条 → 库里查到新行 → 重复提交被拒；出问题用 git revert 生成反向提交或部署平台退回上一版本，随后重新部署并复验"
+    explanation_md: |
+      **参考要点**：
+
+      1. 主线：`git add` → `git commit` → `git push` → Vercel 自动构建部署；部署失败看日志，不绕过。
+      2. 验收至少三步：手机公网打开页面 → 提交一条真实数据 → 去数据库确认有行；再加异常路径（重复提交 / 无权限）。
+      3. 回滚：`git revert <提交>` 推上去，或在部署平台回退到上一个 READY 版本；回滚后同样要复验。
+
+      **失分点**：上线不验收；出问题直接在线上手改；回滚不验证。
     source: manual

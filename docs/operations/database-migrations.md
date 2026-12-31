@@ -104,6 +104,24 @@ MCP、数据库密码和 GitHub 自动部署都能改生产库，所以约束不
 
 ## 事实记录
 
+- 2026-12-31：**给 `fullstack-delivery` 补「阶段零 · 开工准备」模块 + 18 道基础题 + 6 份实操自检清单**。
+  改了什么：纯数据写入，无 DDL。`learning_topics`（total_hours 84 → 96，deadline 不变）；
+  `learning_modules` 新增 `S0` 阶段零（12h、in_diagnostic=false），原 S1–S3 的 order 1–3 → 2–4、
+  weight 重算为 0.125 / 0.2083 / 0.2917 / 0.375（合计 1）；`knowledge_points` 新增 6 行
+  `KP-S0-01` … `KP-S0-06`（Git / 环境 / HTTP / SQL / 测试 / 部署，各带一篇讲义）；
+  `practice_questions` 新增 18 行 `FS-S0-01` … `FS-S0-18`（每知识点 单选 + 判断 + 实操），
+  6 道原实操题的 `explanation_md` 各补一份「自检清单」。
+  讲义不进库：`npm run gen:topic-notes` 重新生成 `src/lib/learning/topic-notes.generated.ts`（43 → 49 篇）。
+  为什么：用户 2026-12-31 提出「开始学着自己维护代码、自己部署、自己测试」，盘点发现缺 Git / 环境 /
+  HTTP·JSON / SQL / 测试 / 部署六块前置讲义，题库无客观基础题、实操题无自检清单。
+  谁同意：用户 2026-12-31 在对话中指示「两个层面都按照你的建议来补充就可以了」。
+  怎么应用：`node --env-file=.env.local scripts/import-topic-pack.mjs docs/learning/topics/fullstack-delivery.yaml`
+  回滚：`delete from public.practice_questions where topic_id = 'fullstack-delivery' and id like 'FS-S0-%';`
+  并把 `learning_topics.total_hours` 改回 84、`learning_modules` / `knowledge_points` 删掉 S0 与 KP-S0-*；
+  更简单是 checkout 上一版 yaml 后重跑导入器（按 topic.id 幂等 upsert，注意删除多出的 S0 行）。
+  验完的结果：REST 只读核对 `practice_questions` 36 行（实操 12）、`knowledge_points` 12 行、
+  `learning_modules` 4 行、`total_hours=96`；`npm run check:fast` 912/912 通过；导入器 `--dry-run` 通过。
+
 - 2026-12-17（补充）：**给 `fullstack-delivery` 主题包补讲义与题库后重导**。
   改了什么：纯数据写入，无 DDL。`practice_questions` 新增 18 行（id `FS-S1-01` … `FS-S3-06`，
   `topic_id='fullstack-delivery'`；单选 6 / 判断 6 / 实操 6，每个知识点 3 道），每行都有 `answer` 与 `explanation_md`；
