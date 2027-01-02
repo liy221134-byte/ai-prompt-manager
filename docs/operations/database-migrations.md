@@ -104,6 +104,21 @@ MCP、数据库密码和 GitHub 自动部署都能改生产库，所以约束不
 
 ## 事实记录
 
+- 2027-01-02（第二批）：**题库补齐到 96 道、知识点题量拉平为每点 6 道、加厚阶段零六篇讲义**。
+  改了什么：纯数据写入，无 DDL。`practice_questions` 新增 28 行——`FS-S1-07`…`FS-S1-12`、`FS-S2-07`…`FS-S2-12`、
+  `FS-S3-07`…`FS-S3-12`（S1–S3 每知识点 +3：单选 + 多选 + 实操）与 `FS-S0-27`…`FS-S0-36`
+  （S0 五个知识点各 +2：多选 + 实操）；题型变为 单选30 / 判断23 / 多选11 / 实操32，难度 easy36 / medium54 / hard6。
+  讲义不进库：`KP-S0-01`…`KP-S0-06` 的 `note.body` 重写加厚到 1343–1989 字符（带表格），
+  `npm run gen:topic-notes` 重生成 `src/lib/learning/topic-notes.generated.ts`（仍 53 篇，内容更新）。
+  为什么：用户 2027-01-02 指出「习题比较少」「部署那块多讲讲」，第一批（68 道）补完后仍剩 S1–S3 主线各 3 道、
+  S0 除部署外各 4 道、阶段零讲义 800–1300 字符偏薄；用户回「继续补吧」。
+  谁同意：用户 2027-01-02「继续补吧，补完了跟我说」。
+  怎么应用：`node --env-file=.env.local scripts/import-topic-pack.mjs docs/learning/topics/fullstack-delivery.yaml`
+  回滚：`delete from public.practice_questions where topic_id='fullstack-delivery' and (id ~ '^FS-S[123]-(0[7-9]|1[0-2])$' or id ~ '^FS-S0-(2[7-9]|3[0-6])$');`
+  讲义回滚：checkout 上一版 yaml 后重跑 `gen:topic-notes`（题库不用动）。
+  验完的结果：REST 只读核对 96 题（S0 36 / S1—S3 各 12 / S4 24），16 个知识点各 6 题；
+  `npm run check:fast` 912/912；导入器 `--dry-run` 通过。
+
 - 2027-01-02：**给 `fullstack-delivery` 加「阶段四 · 自建服务器」模块 + 4 篇讲义 + 32 道题**。
   改了什么：纯数据写入，无 DDL。`learning_topics`（total_hours 96 → 128，deadline 仍 2027-03-11）；
   `learning_modules` 新增 `S4`（order 5、planned_hours 32、weight 0.25），S0–S3 的 weight 按工时重算为
