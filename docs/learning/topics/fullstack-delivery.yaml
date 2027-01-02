@@ -2,12 +2,13 @@
 #
 # 来源：E:/WB项目集/全栈交付训练/（立项 README + 题目总表 + 题 01–06 及各自参考答案），2026-12-17。
 # 定位：不是考试型题库，是一次「AI 扮客户出题、本人动手交付」的实操训练。
-#   - 四个模块：阶段零 = 开工准备（前置常识，2026-12-31 补），其余三个 = 三个阶段（最小闭环 / 工程化 / 独立交付）
-#   - 十二个知识点：阶段零 6 块前置常识（KP-S0-01 … KP-S0-06，不单独交作品，过关看在后面题里是否真用上）
-#     + 六道题（KP-S1-01 … KP-S3-02），每个知识点带一篇讲义
+#   - 五个模块：阶段零 = 开工准备（前置常识，2026-12-31 补），阶段一至三 = 三个阶段（最小闭环 / 工程化 / 独立交付），
+#     阶段四 = 自建服务器（选做加餐，2027-01-02 补）；阶段四不占六题过关线
+#   - 十六个知识点：阶段零 6 块前置常识（KP-S0-01 … KP-S0-06，不单独交作品，过关看在后面题里是否真用上）
+#     + 六道题（KP-S1-01 … KP-S3-02）+ 阶段四 4 块自建服务器（KP-S4-01 … KP-S4-04），每个知识点带一篇讲义
 #   - kind: skill，阶梯取内置模板（看得懂 / 改得动 / 写得出 / 调得通 / 能设计）
-#   - 每个知识点 3 道题（1 道单选 + 1 道判断 + 1 道实操），共 36 道；都带答案与解析；
-#     6 道实操题另附「自检清单」（可逐条打勾）
+#   - 题目 68 道，都带答案与解析：阶段零至三每知识点 3 道（单选 + 判断 + 实操）共 36 道，阶段零补题 8 道；
+#     阶段四每知识点 6 道（2 单选 + 2 判断 + 2 实操）共 24 道；6 道实操题另附「自检清单」（可逐条打勾）
 #   - 模块不参与诊断（in_diagnostic: false）：纯实操，过关线由人按题面逐条判，
 #     题库存进 practice_questions 供「练习」用，不用于诊断组卷
 #
@@ -16,7 +17,8 @@
 #   阶段一 2–3 周 → 题 01（1 周）+ 题 02（1–2 周）  → 20h
 #   阶段二 3–4 周 → 题 03（1–2 周）+ 题 04（1–2 周）→ 28h
 #   阶段三 4–5 周 → 题 05（1 周）+ 题 06（3–4 周）  → 36h
-#   合计 96h（12 周），deadline = start_date + 12 周。
+#   阶段四 4 周   → 自建服务器 4 块（选做加餐，不占六题过关线）→ 32h
+#   合计 128h（主线 96h + 加餐 32h）；deadline = start_date + 12 周（2027-03-11）只看主线六题。
 #
 schema_version: 2.1
 
@@ -27,13 +29,13 @@ topic:
   goal: 2027-03-11 前六题过关线全部通过，题 06 有真实用户使用 ≥1 周并留下 ≥3 条反馈
   deadline: "2027-03-11"
   start_date: "2026-12-17"
-  total_hours: 96
+  total_hours: 128
 
 modules:
   - id: S0
     order: 1
     name: 阶段零 · 开工准备
-    weight: 0.125
+    weight: 0.0937
     expected_gap: 3
     planned_hours: 12
     entry_criteria: 有一台能上网的电脑，愿意敲命令；不需要任何编程基础
@@ -50,7 +52,7 @@ modules:
   - id: S1
     order: 2
     name: 阶段一 · 最小闭环
-    weight: 0.2083
+    weight: 0.1563
     expected_gap: 4
     planned_hours: 20
     entry_criteria: 能在浏览器打开自己写的页面，会用命令行进入项目目录
@@ -66,7 +68,7 @@ modules:
   - id: S2
     order: 3
     name: 阶段二 · 工程化
-    weight: 0.2917
+    weight: 0.2187
     expected_gap: 4
     planned_hours: 28
     entry_criteria: 自己的报名页已公网可用且数据落库，能跑通题 01、02 过关线
@@ -82,7 +84,7 @@ modules:
   - id: S3
     order: 4
     name: 阶段三 · 独立交付
-    weight: 0.375
+    weight: 0.2813
     expected_gap: 5
     planned_hours: 36
     entry_criteria: 能读懂自己的项目链路，并真实跑过一次备份与回滚（题 03、04 过关）
@@ -94,6 +96,24 @@ modules:
     min_project: 一页事故复盘 + 一个真实用户用过 ≥1 周的完整小需求
     in_diagnostic: false
     note: 4–5 周（每周约 8 小时）；题 06 为终考，客户是真实的人
+
+  - id: S4
+    order: 5
+    name: 阶段四 · 自建服务器（选做加餐）
+    weight: 0.25
+    expected_gap: 4
+    planned_hours: 32
+    entry_criteria: 已按阶段一交过一次公网作品（会 git push，分得清构建与运行）
+    exit_criteria: 在自己的一台 Linux 服务器（云主机或本地虚拟机）上从零把项目跑起来：SSH 能登、代码能构建、服务能常驻、域名或 IP 能访问、数据库能备份并恢复
+    common_mistakes:
+      - 用 root 加密码、22 端口对全网开放
+      - 把源码连同 node_modules 一起传上去，在 SSH 窗口里前台跑
+      - 服务挂在会话里，一断线就死
+      - 改数据库前不备份，备份了从不演练恢复
+      - 数据库密码、密钥写死在代码里或提交进仓库
+    min_project: 一台公网可达的自建服务（Nginx 反代 + 常驻进程 + HTTPS）+ 一次数据库备份恢复演练记录 + 一份能照着重建的部署 README
+    in_diagnostic: false
+    note: 选做加餐（4 周 / 32h，不占六题过关线）；云托管之外的另一条路——自己的 Linux 服务器，建议阶段二之后学
 
 knowledge_points:
   # ── S0 · 开工准备（KP-S0-01 … KP-S0-06）──────────────────────
@@ -514,6 +534,223 @@ knowledge_points:
         题 06 的 6 条过关线 + 答辩：哪一步估错了为什么、反馈里哪条没做及理由、怎么证明对方真的用过、你现在要把它交给别人维护需要什么。
 
         高频失分点：范围膨胀、没验收单就开工、借对方账号或把密钥给出去、上线后不跟进、反馈只记好评、估时只算开发。
+
+  - id: KP-S4-01
+    module_id: S4
+    parent: null
+    name: 阶段四 01 · 连上服务器（SSH、账号与防火墙）
+    note:
+      summary: 用 SSH 密钥登录 Linux 服务器：先建账号、放公钥，再关掉密码和 root 登录。
+      body: |
+        ### 要素
+
+        **一台服务器 = 一台离你很远的电脑。** 你拿到手的通常只有三样：公网 IP、用户名、密码或密钥。所有操作走 **SSH**——一条加密的远程命令行：你在本机敲的字，实际跑在那台机器上。
+
+        **两条命令的心智模型**
+        - `ssh deploy@1.2.3.4`：用 deploy 这个账号登到 1.2.3.4
+        - `scp ./a.txt deploy@1.2.3.4:/tmp/`：把本地小文件传过去（**代码不要 scp，走 git**）
+
+        **登录只有两种凭据**
+        | 方式 | 形态 | 结论 |
+        | --- | --- | --- |
+        | 密码 | 一串人脑记得住的字符 | 能被撞库、能被暴力猜；公网机器每天都挨几万次尝试 |
+        | 密钥 | 本机 `~/.ssh/id_ed25519`（私钥）+ `id_ed25519.pub`（公钥） | 推荐。私钥不出本机，公钥放到服务器 |
+
+        密钥生成：`ssh-keygen -t ed25519`；把公钥放到服务器用 `ssh-copy-id deploy@IP`，或手动追加进 `~/.ssh/authorized_keys`。
+
+        **第一次登录后立刻做的四件事（基线）**
+        1. 建普通用户：`adduser deploy` → `usermod -aG sudo deploy`。**别用 root 干活**——root 没有权限边界，一条敲错的 `rm -rf` 就是系统级事故。
+        2. 把公钥放进 `/home/deploy/.ssh/authorized_keys`，再把权限收紧：`chmod 700 ~/.ssh`、`chmod 600 ~/.ssh/authorized_keys`（权限过宽 sshd 会直接拒绝）。
+        3. 关掉密码登录和 root 登录：`/etc/ssh/sshd_config` 里改 `PasswordAuthentication no`、`PermitRootLogin no`，然后 `systemctl reload sshd`。**改完另开一个新窗口验证密钥能登，再关旧窗口。**
+        4. 收敛入口：云厂商的**安全组**（云上防火墙）只放行 22、80、443；服务器上的 `ufw` / `firewalld` 同步。数据库的 5432 永远不对 0.0.0.0 开。
+
+        **连不上时按这个顺序查**
+        | 现象 | 最可能原因 | 怎么确认 |
+        | --- | --- | --- |
+        | `Connection timed out` | 安全组没放行 22、IP 写错、实例没开机 | 云控制台看安全组规则；换手机热点试 |
+        | `Connection refused` | sshd 没装或没启动 | 用控制台 VNC 登录看 `systemctl status sshd` |
+        | `Permission denied (publickey)` | 公钥没放进对的用户，或 .ssh 权限过宽 | `cat ~/.ssh/authorized_keys`、`ls -la ~/.ssh` |
+        | 密钥登不上、密码也不让输 | 配置里已 `PasswordAuthentication no` | 控制台 VNC 改回来重新配 |
+
+        **别做**：把私钥 `id_ed25519`（带 `.pub` 的才是公钥）发给任何人或提交进 git；用 `sshpass` 把密码写进脚本；把 root 密码贴在团队聊天里。
+
+        ### 例题
+
+        你在云控制台拿到一台新机器：IP 45.x.x.x，初始账号 root 加一串密码。执行 `ssh root@45.x.x.x` 后提示 `Connection timed out`。最该先查什么？
+
+        A. 是不是密码输错了
+        B. 安全组有没有放行 22 端口
+        C. 服务器上的 sshd 有没有启动
+        D. 本机网络有没有插好
+
+        **答案 B。** timeout 是「包没到对方」——链路层就没通，轮不到验密码。密码错在 sshd 那一步，会报 `Permission denied`；sshd 没启动是 `Connection refused`。云服务器「门没开」九成是安全组。
+
+        ### 怎么考
+
+        **单选 / 判断**抓两条：① timeout、refused、permission denied 各自对应哪一层；② 加固顺序——先验证密钥通路，再关密码与 root（先关门会把自己锁外面）。
+        **实操**：「一台云主机，两小时内做到普通用户 + 密钥登录 + 禁密码禁 root + 安全组只放 22/80/443」。判卷看 `sshd -T | grep -i passwordauth` 的输出，以及「重启后还能不能登」。
+
+        **高频失分点**：改 sshd_config 不 reload；改完不验证就关旧窗口；用 root 当日常账号；把私钥当公钥发。
+
+  - id: KP-S4-02
+    module_id: S4
+    parent: null
+    name: 阶段四 02 · 服务器运维基本功（看状态、看日志、管进程、做备份）
+    note:
+      summary: 每天要看四样：进程活着没、日志报没报错、磁盘满没满、备份在不在。
+      body: |
+        ### 要素
+
+        **运维的第一动作是「看」，不是「修」。** 服务器上的事，九成能归到四问：服务在不在跑、日志说了什么、磁盘满没满、备份有没有。
+
+        **四样常用命令**
+        | 要看什么 | 命令 | 正常长什么样 |
+        | --- | --- | --- |
+        | 服务是否活着 | `systemctl status myapp` / `pm2 list` | `active (running)` / `online` |
+        | 最近日志 | `journalctl -u myapp -n 100 --no-pager` / `pm2 logs --lines 100` | 没有连续报错栈 |
+        | 磁盘 | `df -h`、`du -sh /var/log/*` | 使用率低于 80% |
+        | 内存与负载 | `free -h`、`uptime` | 内存有余量；负载低于 CPU 核数 |
+        | 谁在听哪个端口 | `ss -tulpn` | 只出现该出现的端口 |
+
+        **日志会把磁盘写满**：nginx 的 access.log、journald、pm2 日志都只增不减。`df -h` 到 100% 的后果不是「慢」，是服务写不进临时文件、数据库写不进盘，直接 500。对策是 `logrotate`（或 `pm2 install pm2-logrotate`）定期切分压缩，并给磁盘留 20% 余量。
+
+        **时间要对**：`timedatectl` 看时间与 NTP 同没同步。时间不准会让 TLS 证书校验失败、日志时间线对不上、定时任务跑错点。
+
+        **更新要节制**：`apt update && apt upgrade` 主要上安全补丁；生产机不自动跨大版本；升级前先打快照；不在高峰期动。
+
+        **让服务「自己活」**：重启机器后自动起来靠 systemd 的 `systemctl enable myapp`。`nohup node server.js &` 只是把进程丢到后台，**不是守护**：进程崩了、机器重启都不会回来，SSH 一断还可能被带走。
+
+        **安全巡检三眼**：`grep -i fail /var/log/auth.log | tail`（有人在试密码吗）、`ufw status`（防火墙还开着吗）、`crontab -l`（有没有不是你放的定时任务）。
+
+        **备份的 3-2-1**：至少 3 份、2 种介质、1 份不在同一台机器（异地或对象存储）。**没有演练过恢复的备份等于没有备份**——运维记录里真正该有的是「上次恢复成功是哪天」。
+
+        **别做**：改线上配置不留副本（先 `cp nginx.conf nginx.conf.bak-日期`）；`rm -rf` 看都不看就回车；把所有日志 `> /dev/null` 了事；没在测试机练过就上生产改。
+
+        ### 例题
+
+        用户报「网站打不开，502 Bad Gateway」。你上机后 `df -h` 显示根目录 100%，`systemctl status myapp` 是 failed，日志最后一行 `ENOSPC: no space left on device`。第一步该做什么？
+
+        A. 重启服务器
+        B. 先腾出磁盘空间（清旧日志或清临时文件），确认 `df -h` 有余量后再重启服务
+        C. 重装 myapp
+        D. 换一台服务器
+
+        **答案 B。** `ENOSPC` 是磁盘满的报错。空间没腾出来就重启，进程照样写不进文件，还会倒。清理顺序：`du -sh /var/log/* | sort -h | tail` 找大户 → 压缩或删旧日志 → `df -h` 确认 → `systemctl restart myapp`。之后必须配日志轮转，否则明天再来一次。
+
+        ### 怎么考
+
+        **单选 / 判断**爱考：`nohup ... &` 算不算守护？备份只在同一块盘行不行？磁盘满先报什么错？
+        **实操**：给一张「服务器状态快照」（df、free、systemctl、日志片段），让你指出故障源和第一步动作；或让你写一份**每周巡检清单**（5 条以内，每条带命令、正常标准、异常第一步）。
+
+        **高频失分点**：看到 502 先重启；`df -h` 只看不 `du`；把 nohup 当守护；从不看 auth.log。
+
+  - id: KP-S4-03
+    module_id: S4
+    parent: null
+    name: 阶段四 03 · 自建部署全流程（构建、常驻、Nginx 反代、HTTPS）
+    note:
+      summary: 自建部署不是传源码跑 dev：构建产物、进程常驻、Nginx 反代、证书自动续。
+      body: |
+        ### 要素
+
+        **两条路线的分工**
+        | 路线 | 做法 | 适合 |
+        | --- | --- | --- |
+        | 平台托管 | git push → Vercel 构建部署；Supabase 存数据 | 公网、快、不想运维 |
+        | 自建服务器 | 自己拉代码、构建、常驻进程、Nginx 反代、证书 | 内网 / 合规 / 成本 / 要自己控环境 |
+
+        两条路做的是同一件事：**把代码变成能访问的服务**。区别只是前者平台替你走那几步，自建每一步都得你自己走。
+
+        **自建部署六步（顺序别乱）**
+        1. **装运行时**：`nvm install --lts` 装 Node LTS，`node -v` 对齐本地主版本；`git clone` 项目到 `/srv/myapp`。
+        2. **装依赖用 `npm ci` 而不是 `npm install`**：`ci` 删掉 `node_modules` 后严格按 `package-lock.json` 重装，可复现；`install` 可能按 `^` 范围装到更新的次版本——「本地测过、线上炸」的常见来源。
+        3. **构建**：`npm run build` 出生产产物。小内存机器容易 `JavaScript heap out of memory`——加 swap，或在 CI / 本地构建好再传产物。
+        4. **配环境变量**：放 `/etc/myapp.env`（`chmod 600`），由 systemd 的 `EnvironmentFile=` 读入；**不进 git、不进代码**。
+        5. **常驻**：systemd 服务（`/etc/systemd/system/myapp.service`：`ExecStart=`、`Restart=always`、`WorkingDirectory=`，然后 `systemctl enable --now myapp`）或 PM2（`pm2 start npm --name myapp -- start` → `pm2 save` → `pm2 startup`）。要的是三件事：崩了自动拉起、开机自启、日志有去处。
+        6. **反代 + HTTPS**：Nginx 听 80/443，`location / { proxy_pass http://127.0.0.1:3000; }`；Node 只监听 `127.0.0.1:3000`，**不对外**；证书用 `certbot --nginx -d 你的域名`（Let's Encrypt 免费，自动续期）。
+
+        **为什么中间要架一层 Nginx**：80/443 是特权端口，Node 去绑就得给它 root 权限；TLS 证书、gzip、静态文件、多域名、限流都在 Nginx 统一做；Node 挂了 Nginx 还能给出错误页；将来扩多实例也从这层进。
+
+        **一条命令部署**：把六步写进 `deploy.sh`（开头 `set -euo pipefail`，任一步失败立刻停），每次上线 `./deploy.sh`。熟练后交给 GitHub Actions：push 到 main，远程 SSH 执行这个脚本。
+
+        **上线三验**：`curl -I https://你的域名` 看 200；手机流量走一遍主流程；`sudo reboot` 后服务自己能回来（**重启后回不来的，都不算部署成功**）。
+
+        **回滚**：`git checkout <上一个稳定 tag>` → 重新 `npm ci && npm run build` → `systemctl restart myapp`（或 `pm2 reload`）。更稳的是保留上一版目录加软链切换，切链接即回滚。
+
+        **别做**：把本地 `node_modules` 或 `.next` 一锅 scp 上去；`npm run dev` 当生产；在 SSH 窗口前台跑 `node server.js`；把 3000 端口对公网开放；全站没有 HTTPS；改完直接改线上不经过 git。
+
+        ### 例题
+
+        小张在服务器上跑了 `npm run dev`，又在安全组开了 3000 端口，自己电脑能访问。下班合上电脑，第二天同事说打不开了。为什么？
+
+        A. 代码有 bug
+        B. 他跑的是自己 SSH 会话里的进程，会话一断进程就没了；而且 `dev` 模式本来就不该上生产
+        C. 服务器重启了
+        D. 域名没解析
+
+        **答案 B。** 会话内进程随会话结束而死，不是守护进程；`dev` 没做生产构建（热更新、没压缩、慢得多）。正确姿势：`npm run build` + systemd/PM2 常驻 + Nginx 反代 80/443。
+
+        ### 怎么考
+
+        **单选**：`npm ci` 与 `npm install` 的区别；为什么用 Nginx 反代而不让 Node 直接占 80；HTTPS 证书怎么来。
+        **实操**：给一台空服务器，要求 60 分钟内做到「公网 HTTPS 能访问、机器重启能恢复」。判卷看三处：`systemctl status myapp` 是 active、`ss -tulpn` 里 3000 只在 127.0.0.1、`certbot renew --dry-run` 通过。
+
+        **高频失分点**：把本地构建产物传上去；忘了 `systemctl enable`（重启就丢）；端口写死导致反代 502；证书到期没续。
+
+  - id: KP-S4-04
+    module_id: S4
+    parent: null
+    name: 阶段四 04 · 服务器上的数据库维护（账号、备份、恢复、迁移、慢查询）
+    note:
+      summary: 自建数据库的日常：最小权限账号、定时备份并异地、恢复演练、迁移可回滚。
+      body: |
+        ### 要素
+
+        **装完先锁门**：`apt install postgresql` → `systemctl status postgresql`。默认只监听 `127.0.0.1:5432`，**保持这样**，不要改成 `listen_addresses = '*'`。要从自己电脑直连，走 SSH 隧道：`ssh -L 5432:127.0.0.1:5432 deploy@服务器IP`，然后本地连 `localhost:5432`。安全组永远不要放 5432。
+
+        **账号：一个应用一个号，最小权限**
+        - `postgres` 是超级用户，只用来做管理，**不要写进应用连接串**。
+        - 应用专用号：`create user app with password '强密码';` → `create database appdb owner app;` → 只授需要的权限。
+        - 连接串只出现在环境变量或 `/etc/myapp.env`，不进 git、不进代码。
+
+        **备份四要素**
+        | 要素 | 做法 |
+        | --- | --- |
+        | 命令 | `pg_dump -Fc appdb -f /var/backups/appdb-$(date +%F).dump`（`-Fc` 自定义格式，可选择性恢复） |
+        | 定时 | `crontab -e` 里写 `0 3 * * *` 每天凌晨三点跑，跑完看退出码 |
+        | 异地 | 传一份到另一台机器或对象存储（3-2-1：至少一份不在本机） |
+        | 保留 | 日备留 7 天、周备留 4 周，超过自动清 |
+
+        **恢复必须演练**（备份的真正价值在这里）：
+        1. `createdb -T template0 appdb_restore`
+        2. `pg_restore -d appdb_restore /var/backups/appdb-最新.dump`
+        3. `psql -d appdb_restore -c "select count(*) from users;"` 对行数
+
+        演练日期记进运维记录，至少每季度一次。**没演练过的备份，等于没有备份。**
+
+        **迁移（改表结构）四条纪律**：写 `.sql` 文件进 git（禁止只在控制台手敲）；改之前先备份；语句幂等（`add column if not exists`）；大表加索引用 `create index concurrently`（不锁写），并准备好回滚 SQL。
+
+        **慢查询三把刀**：`select pid, query, state from pg_stat_activity where state = 'active'`（现在卡在什么 SQL 上）；`pg_stat_statements` 看累计最耗时的语句；`explain analyze <SQL>` 看执行计划——出现 `Seq Scan` 且行数大，多半是缺索引。
+
+        **别做**：改结构前不备份；用 postgres 超级用户连库；5432 对公网开放；备份文件只放同一块盘；「库小不用备份」；恢复从没试过。
+
+        ### 例题
+
+        同事想从公司外面连服务器上的 PostgreSQL 查数据。他把 `listen_addresses` 改成 `*`、安全组开了 5432、用 postgres 账号加一个弱密码。问题在哪？
+
+        A. 只要密码够长就没问题
+        B. 数据库端口暴露公网加使用超级用户，等于把整台机器的数据交出去；应保持只听本机、用 SSH 隧道访问、应用用最小权限专用账号
+        C. 没什么问题，方便第一
+        D. 只要改了端口号就行
+
+        **答案 B。** PostgreSQL 对公网开放是被勒索的常见入口（扫端口加弱密码，分钟级就会被打）。正确做法：监听保持 127.0.0.1，外部访问走 SSH 隧道；应用用 `app` 这样的专用账号；`postgres` 只在服务器上做管理。
+
+        ### 怎么考
+
+        **单选 / 判断**：备份的标志是什么；该不该用 postgres 超级用户连库；5432 该不该对外开放；`pg_dump -Fc` 是什么。
+        **实操**：给一台装好 PostgreSQL 的服务器，要求「写一个每天 3 点的备份 cron、从备份恢复到临时库并报出行数、写一条幂等的 add column 迁移 SQL」。判卷看三样：cron 在、恢复库有数据、SQL 能重复执行。
+
+        **高频失分点**：备份只在同一块盘；从不演练恢复；迁移脚本不能重复执行；没索引就上大表。
 
 questions:
   # ── S1 · 最小闭环（KP-S1-01 / KP-S1-02）──────────────────────
@@ -1437,4 +1674,689 @@ questions:
       3. 回滚：`git revert <提交>` 推上去，或在部署平台回退到上一个 READY 版本；回滚后同样要复验。
 
       **失分点**：上线不验收；出问题直接在线上手改；回滚不验证。
+    source: manual
+
+  - id: FS-S4-01
+    module_id: S4
+    kp_id: KP-S4-01
+    category: 全栈交付·S4 自建服务器
+    type: 单选
+    difficulty: easy
+    level: 1
+    title: "ssh deploy@1.2.3.4 里的 deploy 是什么"
+    body_md: |
+      命令 `ssh deploy@1.2.3.4` 里的 `deploy` 指的是？
+    options:
+      - "服务器上的用户名"
+      - "服务器的域名"
+      - "你本机的用户名"
+      - "要启动的服务名"
+    answer: "A"
+    explanation_md: |
+      **答案 A。** ssh 的格式是「ssh 用户名@主机」。deploy 是目标服务器上的账号，1.2.3.4 是它的 IP。你本机用什么账号不影响这条命令。
+    source: manual
+
+  - id: FS-S4-02
+    module_id: S4
+    kp_id: KP-S4-01
+    category: 全栈交付·S4 自建服务器
+    type: 单选
+    difficulty: medium
+    level: 2
+    title: "三种连不上的报错各对应哪一步"
+    body_md: |
+      连服务器时出现 `Connection timed out`，最可能的原因是？
+    options:
+      - "密码输错了"
+      - "安全组没放行 22 端口，或网络根本到不了那台机器"
+      - "服务器上的用户名写错了"
+      - "本地私钥文件权限太宽"
+    answer: "B"
+    explanation_md: |
+      **答案 B。** timeout 是「包没到对方」，属于链路层问题——先看云安全组、实例开没开机、IP 写没写错。密码或用户名错误是 `Permission denied`；私钥权限过宽也是 `Permission denied (publickey)`，并会提示 UNPROTECTED PRIVATE KEY FILE。
+    source: manual
+
+  - id: FS-S4-03
+    module_id: S4
+    kp_id: KP-S4-01
+    category: 全栈交付·S4 自建服务器
+    type: 判断
+    difficulty: easy
+    level: 1
+    title: "私钥可以发给同事共用吗"
+    body_md: |
+      判断下列说法是否正确：
+
+      为了和同事共用一台服务器，把自己的私钥 `~/.ssh/id_ed25519` 发给他，让他也能连。
+    options:
+      - "正确"
+      - "错误"
+    answer: "B"
+    explanation_md: |
+      **错误。** 私钥就是你的身份，谁拿到谁就是你。正确做法：把**公钥**（`.pub` 结尾那个）加到服务器的 `authorized_keys`，或给每个人单独建账号、各放各的公钥。私钥一旦外传就当泄露，立刻换一对。
+    source: manual
+
+  - id: FS-S4-04
+    module_id: S4
+    kp_id: KP-S4-01
+    category: 全栈交付·S4 自建服务器
+    type: 判断
+    difficulty: medium
+    level: 2
+    title: "关掉密码登录前要先验证什么"
+    body_md: |
+      判断下列说法是否正确：
+
+      改完 sshd_config 把 `PasswordAuthentication` 设为 `no` 之后，应该马上关掉自己当前这个 SSH 窗口，再重新登录试试行不行。
+    options:
+      - "正确"
+      - "错误"
+    answer: "B"
+    explanation_md: |
+      **错误。** 应该**另开一个新窗口**先验证密钥能登，确认没问题再关旧窗口。当前窗口一关、密钥又没配好，就只能去云控制台的 VNC / 救援模式里改了。保命顺序：留着一个已登录窗口 → 新窗口验证 → 成功才关旧窗口。
+    source: manual
+
+  - id: FS-S4-05
+    module_id: S4
+    kp_id: KP-S4-01
+    category: 全栈交付·S4 自建服务器
+    type: 实操
+    difficulty: medium
+    level: 3
+    title: "写出新云主机基线加固的五步"
+    body_md: |
+      你拿到一台新的 Linux 云主机（初始只有 root 加密码）。写出把登录状态做到「普通用户 + 密钥登录 + 禁密码禁 root」的五步操作，并指出哪一步做错会把自己锁在门外。
+    options: []
+    answer: "见解析"
+    explanation_md: |
+      **参考要点**：
+
+      1. 建普通用户并给 sudo：`adduser deploy` → `usermod -aG sudo deploy`
+      2. 本机生成密钥：`ssh-keygen -t ed25519`；`ssh-copy-id deploy@IP`（等价于把公钥写进 `/home/deploy/.ssh/authorized_keys`），权限 `chmod 700 ~/.ssh`、`chmod 600 ~/.ssh/authorized_keys`
+      3. **新开窗口验证** `ssh deploy@IP` 不输密码就能进
+      4. 改 `/etc/ssh/sshd_config`：`PasswordAuthentication no`、`PermitRootLogin no` → `systemctl reload sshd`
+      5. 云安全组 / ufw 只放 22、80、443
+
+      **最容易锁死自己的一步**：第 4 步之前没做第 3 步的验证；或 authorized_keys 权限不是 600。锁了只能进控制台 VNC。
+
+      **失分点**：用 root 当日常账号；改完配置不 reload；只改配置不看安全组。
+    source: manual
+
+  - id: FS-S4-06
+    module_id: S4
+    kp_id: KP-S4-01
+    category: 全栈交付·S4 自建服务器
+    type: 实操
+    difficulty: hard
+    level: 4
+    title: "三段报错分别定位到原因与下一步"
+    body_md: |
+      同事说连不上服务器。把下面三段报错分别对应到最可能的原因（一句话），以及你的第一条验证命令：
+
+      ① `Connection timed out`
+      ② `Connection refused`
+      ③ `Permission denied (publickey)`
+    options: []
+    answer: "① 安全组没放 22 或 IP 写错（包到不了）→ 云控制台看安全组规则；② 到了机器但 sshd 没监听 → 控制台 VNC 里 systemctl status ssh；③ 认证没过，公钥没放对位置或权限过宽 → cat ~/.ssh/authorized_keys、ls -la ~/.ssh"
+    explanation_md: |
+      **参考要点**：
+
+      - ① timeout：包根本没到。先看云安全组有没有放行 22，再看实例是否开机、IP 有没有写错。
+      - ② refused：TCP 到了但没人监听。VNC 登录后 `systemctl status ssh`、`ss -tulpn | grep :22`。
+      - ③ permission denied (publickey)：到了 sshd 但认证没过。检查 `authorized_keys` 是否在正确用户目录下、权限是否 700 / 600，必要时 `sshd -T | grep -i pubkey`。
+
+      **失分点**：把 timeout 当成密码问题；一言不合重装系统；不看 `journalctl -u ssh`。
+    source: manual
+
+  - id: FS-S4-07
+    module_id: S4
+    kp_id: KP-S4-02
+    category: 全栈交付·S4 自建服务器
+    type: 单选
+    difficulty: easy
+    level: 1
+    title: "查磁盘满没满用哪条命令"
+    body_md: |
+      用户说网站 502，你登录服务器后想先确认「磁盘是不是满了」，用哪条命令？
+    options:
+      - "`free -h`"
+      - "`df -h`"
+      - "`top`"
+      - "`systemctl status`"
+    answer: "B"
+    explanation_md: |
+      **答案 B。** `df -h` 看各文件系统的使用率。`free -h` 看内存；`top` 看进程与负载；`systemctl status` 看服务状态。确认满之后再 `du -sh /var/log/* | sort -h | tail` 找大户。
+    source: manual
+
+  - id: FS-S4-08
+    module_id: S4
+    kp_id: KP-S4-02
+    category: 全栈交付·S4 自建服务器
+    type: 单选
+    difficulty: medium
+    level: 2
+    title: "哪种方式才算守护进程"
+    body_md: |
+      要让 Node 服务在 SSH 断开、进程崩溃、机器重启之后都能自己回来，应该用哪套做法？
+    options:
+      - "SSH 会话里 `node server.js &`"
+      - "`nohup node server.js &`"
+      - "systemd 服务（或 PM2 配开机自启）"
+      - "`nohup node server.js &` 再 `disown`"
+    answer: "C"
+    explanation_md: |
+      **答案 C。** 只有 systemd（或 PM2 + `pm2 startup`）同时具备「崩溃自动重启 + 开机自启 + 日志接管」。`&`、`nohup`、`disown` 都只是把进程丢到后台，进程崩了或机器重启都不会自愈。
+    source: manual
+
+  - id: FS-S4-09
+    module_id: S4
+    kp_id: KP-S4-02
+    category: 全栈交付·S4 自建服务器
+    type: 判断
+    difficulty: easy
+    level: 1
+    title: "备份放同一块盘够不够"
+    body_md: |
+      判断下列说法是否正确：
+
+      数据库的备份文件已经存在 `/var/backups` 了，和数据库在同一台服务器同一块盘上，这样就算有备份了。
+    options:
+      - "正确"
+      - "错误"
+    answer: "B"
+    explanation_md: |
+      **错误。** 盘坏、实例没、被勒索，备份和数据库一起没。3-2-1 原则：至少 3 份、2 种介质、1 份异地（另一台机器或对象存储）。另外**备份没演练过恢复**，等于没有备份。
+    source: manual
+
+  - id: FS-S4-10
+    module_id: S4
+    kp_id: KP-S4-02
+    category: 全栈交付·S4 自建服务器
+    type: 判断
+    difficulty: medium
+    level: 2
+    title: "日志会自己停在 100MB 吗"
+    body_md: |
+      判断下列说法是否正确：
+
+      服务器的 access.log 会一直追加写入，但只要磁盘够大就不会有事，不需要配日志轮转。
+    options:
+      - "正确"
+      - "错误"
+    answer: "B"
+    explanation_md: |
+      **错误。** 磁盘再大也会被写满，只是时间问题。磁盘 100% 时服务写不进东西，常见表现是 500 或 `no space left on device`。要配 logrotate（或 pm2-logrotate）定时切分、压缩、清理，并给磁盘留 20% 余量。
+    source: manual
+
+  - id: FS-S4-11
+    module_id: S4
+    kp_id: KP-S4-02
+    category: 全栈交付·S4 自建服务器
+    type: 实操
+    difficulty: medium
+    level: 3
+    title: "写出 502 的排查顺序"
+    body_md: |
+      用户报「网站打不开，502 Bad Gateway」。你是这台服务器的新手，写出上机后按顺序执行的 4 条命令或动作，以及每条要看什么。
+    options: []
+    answer: "见解析"
+    explanation_md: |
+      **参考要点**：
+
+      1. `systemctl status nginx` —— Nginx 本身是不是 active。
+      2. `ss -tulpn` —— 后端端口（3000）有没有在听；没听就是 Node 进程死了。
+      3. `df -h` —— 磁盘满没满（满了会写不进东西）。
+      4. `journalctl -u myapp -n 100 --no-pager`（或 `pm2 logs`）—— 找最上面第一条报错。
+
+      再按报错修：内存不够 / 端口被占 / 环境变量没读进来。
+
+      **失分点**：一上来就 `systemctl restart`；不看日志；只看 Nginx 不看后端。
+    source: manual
+
+  - id: FS-S4-12
+    module_id: S4
+    kp_id: KP-S4-02
+    category: 全栈交付·S4 自建服务器
+    type: 实操
+    difficulty: medium
+    level: 3
+    title: "写一份每周巡检清单"
+    body_md: |
+      写一份「每周五 30 分钟」的服务器巡检清单：5 条以内。每条要写清：查什么、命令、正常标准、异常时第一步做什么。
+    options: []
+    answer: "见解析"
+    explanation_md: |
+      **参考要点**（任选 5 条）：
+
+      | 检查 | 命令 | 正常标准 | 异常第一步 |
+      | --- | --- | --- | --- |
+      | 磁盘 | `df -h` | 低于 80% | `du -sh /var/log/*` 找大户清理 |
+      | 内存 | `free -h` | 余量超过 20% | `top` 看谁在吃，查是否泄漏 |
+      | 服务状态 | `systemctl status myapp` / `pm2 list` | active / online | `journalctl -u myapp -n 100` |
+      | 本周报错 | `journalctl -p err -S 7d` | 无连续报错 | 对照时间点查变更记录 |
+      | 备份是不是最新 | `ls -lh /var/backups` 看日期 | 昨天有文件 | 补跑 cron、查 crontab 与日志 |
+      | 登录安全 | `grep -i fail /var/log/auth.log` | 没有大量失败 | 看来源 IP，考虑禁密码、改端口 |
+
+      **失分点**：只列命令，不写正常标准和异常第一步；清单超过 5 条（没人会天天看）。
+    source: manual
+
+  - id: FS-S4-13
+    module_id: S4
+    kp_id: KP-S4-03
+    category: 全栈交付·S4 自建服务器
+    type: 单选
+    difficulty: easy
+    level: 1
+    title: "生产上跑 build 还是 dev"
+    body_md: |
+      在服务器上跑 Node 项目，正确的「生产运行」姿势是？
+    options:
+      - "`npm run dev`"
+      - "`npm install && npm run dev`"
+      - "`npm ci && npm run build`，再 `npm run start`（或用 systemd / PM2 常驻）"
+      - "把本地 `.next` 目录传上去直接跑"
+    answer: "C"
+    explanation_md: |
+      **答案 C。** 生产：`npm ci` 按 lockfile 可复现地装依赖 → `npm run build` 出生产产物 → `npm run start`。`dev` 是开发模式（热更新、慢、不该对外）；本地 `.next` 是按规定环境构建的，直接传未必匹配服务器。
+    source: manual
+
+  - id: FS-S4-14
+    module_id: S4
+    kp_id: KP-S4-03
+    category: 全栈交付·S4 自建服务器
+    type: 单选
+    difficulty: medium
+    level: 2
+    title: "npm ci 与 npm install 差在哪"
+    body_md: |
+      `npm ci` 和 `npm install` 最本质的区别是？
+    options:
+      - "`ci` 更快，仅此而已"
+      - "`ci` 严格按 `package-lock.json` 装，`install` 可能按 `^` 版本范围装到更新的次版本"
+      - "`ci` 会全局安装依赖"
+      - "`install` 不读 package.json"
+    answer: "B"
+    explanation_md: |
+      **答案 B。** `npm ci` 删掉 node_modules 后严格按锁文件装，可复现；`npm install` 解析依赖时可能按 `^` / `~` 拿到更新的次版本——本地测过的和线上装出来的不是同一套，这是「本地正常、线上炸」的常见来源。
+    source: manual
+
+  - id: FS-S4-15
+    module_id: S4
+    kp_id: KP-S4-03
+    category: 全栈交付·S4 自建服务器
+    type: 判断
+    difficulty: easy
+    level: 1
+    title: "能直接把本地整个目录 scp 上去吗"
+    body_md: |
+      判断下列说法是否正确：
+
+      最省事的部署方式是把本地整个项目目录（含 `node_modules` 和 `.env`）scp 到服务器上直接 `node start`。
+    options:
+      - "正确"
+      - "错误"
+    answer: "B"
+    explanation_md: |
+      **错误。** `node_modules` 里有平台相关的原生模块，未必能在服务器跑；本地构建产物也可能和服务器环境不匹配；`.env` 更不该跟着走（密钥泄露风险、与线上环境变量冲突）。正确做法：git 拉代码 + 在服务器或 CI 构建 + 环境变量由 systemd 的 `EnvironmentFile` 读入。
+    source: manual
+
+  - id: FS-S4-16
+    module_id: S4
+    kp_id: KP-S4-03
+    category: 全栈交付·S4 自建服务器
+    type: 判断
+    difficulty: medium
+    level: 2
+    title: "为什么不让 Node 直接占 80 端口"
+    body_md: |
+      判断下列说法是否正确：
+
+      反正 Nginx 也只是转发，让 Node 直接监听 80 端口对外服务也一样，还少一层。
+    options:
+      - "正确"
+      - "错误"
+    answer: "B"
+    explanation_md: |
+      **错误。** 80/443 是特权端口，Node 要去绑就得给它 root 权限（风险大）；证书、静态文件、压缩、多域名、限流在 Nginx 统一做更省心；Node 挂了 Nginx 还能给错误页；以后扩多实例也从这层进。标准做法：Node 监听 `127.0.0.1:3000`，Nginx 反代。
+    source: manual
+
+  - id: FS-S4-17
+    module_id: S4
+    kp_id: KP-S4-03
+    category: 全栈交付·S4 自建服务器
+    type: 实操
+    difficulty: medium
+    level: 3
+    title: "从 git clone 到 HTTPS 可访问的六步"
+    body_md: |
+      你有一台空白 Ubuntu 服务器，一个已解析到这台服务器的域名。写出把 Node 项目部署到 `https://你的域名` 的六步（每步给出命令要点），并说明哪一步该验证什么。
+    options: []
+    answer: "见解析"
+    explanation_md: |
+      **参考要点**：
+
+      1. 装运行时：`nvm install --lts`，`node -v` 与本地主版本对齐。
+      2. 拉代码并构建：`git clone <repo> /srv/myapp` → `npm ci` → `npm run build`。
+      3. 放环境变量：写 `/etc/myapp.env`（`chmod 600`），由 systemd 的 `EnvironmentFile=` 读入。
+      4. 常驻：写 `/etc/systemd/system/myapp.service`（`Restart=always`、`WorkingDirectory=`）→ `systemctl enable --now myapp` → `systemctl status` 应为 active。
+      5. 反代：Nginx 配置 `proxy_pass http://127.0.0.1:3000`；`nginx -t && systemctl reload nginx`；`ss -tulpn` 确认 3000 只在 127.0.0.1。
+      6. 证书：`certbot --nginx -d 你的域名` → `curl -I https://你的域名` 看 200。
+
+      **上线三验**：手机流量走一遍；`sudo reboot` 后自己能回来；`certbot renew --dry-run` 通过。
+
+      **失分点**：忘了 `systemctl enable`；3000 对公网开；没有 HTTPS。
+    source: manual
+
+  - id: FS-S4-18
+    module_id: S4
+    kp_id: KP-S4-03
+    category: 全栈交付·S4 自建服务器
+    type: 实操
+    difficulty: medium
+    level: 3
+    title: "写出回滚步骤与重启存活验证"
+    body_md: |
+      新版本上线后发现严重 bug，写清两件事：① 回滚到上一版的步骤；② 怎么验证「机器重启后服务还能自己起来」。
+    options: []
+    answer: "见解析"
+    explanation_md: |
+      **参考要点**：
+
+      ① 回滚：`git checkout <上一个稳定 tag>` → `npm ci && npm run build` → `systemctl restart myapp`（或 `pm2 reload`），然后立刻跑上线验收（curl、手机、主流程）。更稳的是保留上一版目录加软链切换，回滚等于切链接再 reload。
+
+      ② 重启存活：`sudo reboot` → 等 1–2 分钟 → 重新 ssh 上去 → `systemctl status myapp` 不是 active 就看 `journalctl -u myapp -n 50` 找原因 → `curl -I https://域名` 返回 200 才算过。
+
+      **失分点**：回滚后不验收；没 `enable` 以为重启能活；回滚时用 `git reset --hard` 把历史搞乱（用 checkout 或 revert 更安全）。
+    source: manual
+
+  - id: FS-S4-19
+    module_id: S4
+    kp_id: KP-S4-04
+    category: 全栈交付·S4 自建服务器
+    type: 单选
+    difficulty: easy
+    level: 1
+    title: "5432 该不该对公网开放"
+    body_md: |
+      自建 PostgreSQL 的服务器，安全组里 5432 端口的正确做法是？
+    options:
+      - "对 0.0.0.0 开放，方便随时连"
+      - "只允许自己家的 IP"
+      - "不开放；只监听 127.0.0.1，外部访问用 SSH 隧道"
+      - "改成别的端口号就安全了"
+    answer: "C"
+    explanation_md: |
+      **答案 C。** 数据库端口暴露公网是勒索的最常见入口（扫端口 + 弱密码）。保持 `listen_addresses = 'localhost'`；外部要连就 `ssh -L 5432:127.0.0.1:5432 user@IP` 建隧道。改端口不算安全措施——扫描器是全端口扫的。
+    source: manual
+
+  - id: FS-S4-20
+    module_id: S4
+    kp_id: KP-S4-04
+    category: 全栈交付·S4 自建服务器
+    type: 单选
+    difficulty: medium
+    level: 2
+    title: "选哪个备份命令"
+    body_md: |
+      想把数据库 `appdb` 备份成可选择性恢复的文件，用哪条命令？
+    options:
+      - "`cp -r /var/lib/postgresql appdb`"
+      - "`pg_dump -Fc appdb -f /var/backups/appdb-$(date +%F).dump`"
+      - "`tar -czf backup.tgz /var/lib/postgresql`"
+      - "`select * into outfile`"
+    answer: "B"
+    explanation_md: |
+      **答案 B。** `pg_dump -Fc` 导出自定义格式的逻辑备份，可用 `pg_restore` 选择性恢复。直接拷贝数据目录（`cp -r`、`tar`）在数据库运行时是不一致的，恢复出来可能是坏的。MySQL 的对应命令是 `mysqldump`。
+    source: manual
+
+  - id: FS-S4-21
+    module_id: S4
+    kp_id: KP-S4-04
+    category: 全栈交付·S4 自建服务器
+    type: 判断
+    difficulty: easy
+    level: 1
+    title: "生成了备份文件就算有备份吗"
+    body_md: |
+      判断下列说法是否正确：
+
+      只要 `pg_dump` 成功生成了文件，就说明数据安全了，恢复步骤不用试。
+    options:
+      - "正确"
+      - "错误"
+    answer: "B"
+    explanation_md: |
+      **错误。** 备份文件可能是空的、截断的、缺权限的、路径写错的。**没演练过恢复等于没有备份。** 要定期 `createdb` 临时库 → `pg_restore` → 查行数，才算验证过。
+    source: manual
+
+  - id: FS-S4-22
+    module_id: S4
+    kp_id: KP-S4-04
+    category: 全栈交付·S4 自建服务器
+    type: 判断
+    difficulty: medium
+    level: 2
+    title: "应用该用 postgres 超级用户连库吗"
+    body_md: |
+      判断下列说法是否正确：
+
+      应用连接串就用 `postgres` 超级用户，省得配权限。
+    options:
+      - "正确"
+      - "错误"
+    answer: "B"
+    explanation_md: |
+      **错误。** 超级用户能做任何事（删库、建用户、改系统表），连接串一旦泄露或代码被注入，损失是整台实例。正确做法：每个应用一个专用账号，只授需要的权限（最小权限）；`postgres` 只用来做管理。
+    source: manual
+
+  - id: FS-S4-23
+    module_id: S4
+    kp_id: KP-S4-04
+    category: 全栈交付·S4 自建服务器
+    type: 实操
+    difficulty: medium
+    level: 3
+    title: "写出备份、恢复到临时库并验证的四步"
+    body_md: |
+      写出从「手上有一个备份文件」到「确认这份备份真的能用」的四步，每步给命令。
+    options: []
+    answer: "见解析"
+    explanation_md: |
+      **参考要点**：
+
+      1. 备份（若还没有）：`pg_dump -Fc appdb -f /var/backups/appdb-$(date +%F).dump`
+      2. 建临时库：`createdb -T template0 appdb_restore`
+      3. 恢复：`pg_restore -d appdb_restore /var/backups/appdb-$(date +%F).dump`
+      4. 验证：`psql -d appdb_restore -c "select count(*) from users;"`，行数与源库一致
+
+      演练完删掉临时库；把演练日期记进运维记录。
+
+      **失分点**：只 dump 不恢复；直接在原库上恢复覆盖；不看行数。
+    source: manual
+
+  - id: FS-S4-24
+    module_id: S4
+    kp_id: KP-S4-04
+    category: 全栈交付·S4 自建服务器
+    type: 实操
+    difficulty: hard
+    level: 4
+    title: "改表结构前的检查清单"
+    body_md: |
+      你要给线上 `orders` 表加一列 `status`（默认 `'new'`）。写出动手前的检查清单与迁移 SQL，要求可重复执行、能回滚。
+    options: []
+    answer: "见解析"
+    explanation_md: |
+      **参考要点**：
+
+      1. 先备份：`pg_dump -Fc appdb -f /var/backups/appdb-$(date +%F)-pre-migration.dump`
+      2. 迁移 SQL 进 git，写成幂等：`alter table orders add column if not exists status text not null default 'new';`
+      3. 大表加索引用 `create index concurrently`（避免锁写）
+      4. 准备回滚 SQL：`alter table orders drop column if exists status;`
+      5. 迁移前后对账：`select count(*) from orders;`，并抽查几行 `status` 值
+      6. 先在有数据副本的测试库跑一遍再上生产
+
+      **失分点**：不备份就改；SQL 没写 `if not exists` 重跑报错；在线上控制台手敲不留文件；不做前后对账。
+    source: manual
+
+  - id: FS-S0-19
+    module_id: S0
+    kp_id: KP-S0-06
+    category: 全栈交付·S0 开工准备
+    type: 单选
+    difficulty: medium
+    level: 2
+    title: "改了 Vercel 环境变量为什么线上没变"
+    body_md: |
+      你在 Vercel 后台改了环境变量并保存，但线上页面行为没变。下一步该做什么？
+    options:
+      - "等几分钟会自动生效"
+      - "重新部署（Redeploy）一次，让新环境变量注入新构建"
+      - "刷新浏览器"
+      - "改本机 .env.local 就行"
+    answer: "B"
+    explanation_md: |
+      **答案 B。** 环境变量是在**构建/部署时**注入的，改了它不会自动改正在跑的部署。要在 Deployments 里 Re-deploy 一次（或推一个新提交）才会生效。这也是「改了配置没反应」的常见原因。
+    source: manual
+
+  - id: FS-S0-20
+    module_id: S0
+    kp_id: KP-S0-06
+    category: 全栈交付·S0 开工准备
+    type: 判断
+    difficulty: medium
+    level: 2
+    title: "本地 build 过了线上就一定过吗"
+    body_md: |
+      判断下列说法是否正确：
+
+      本地 `npm run build` 成功，线上部署的构建就一定成功。
+    options:
+      - "正确"
+      - "错误"
+    answer: "B"
+    explanation_md: |
+      **错误。** 线上和本地可能在 Node 版本、环境变量、lockfile 状态、文件路径大小写上不一样。本地 build 过只说明「本地能过」。线上 build 失败就去读部署日志里的第一条报错。
+    source: manual
+
+  - id: FS-S0-21
+    module_id: S0
+    kp_id: KP-S0-06
+    category: 全栈交付·S0 开工准备
+    type: 实操
+    difficulty: medium
+    level: 3
+    title: "上线后主流程坏了怎么处理"
+    body_md: |
+      新版本刚上线，用户反馈「提交表单没反应」。写出你的三步处理顺序（先做什么、再做什么、最后做什么），以及每一步的依据。
+    options: []
+    answer: "① 看部署与运行日志定位（Vercel Deployments / 函数日志 / 浏览器 Network），先判断是不是这次改动引起；② 确认影响主流程就立刻回滚（Redeploy 上一版或 git revert 后推），先恢复可用；③ 回滚后在本地/预览环境复现、修复、走完整验收再重新上线。"
+    explanation_md: |
+      **参考要点**：
+
+      1. **定位**：看部署日志与函数日志，看浏览器 Network 里的状态码；先确认是这次发布的问题，别盲改。
+      2. **止损**：影响主流程先回滚——Vercel 里回到上一个 READY 版本，或 `git revert` 后推。回滚后要马上验证主流程恢复。
+      3. **复盘**：在本地或预览分支复现、修复、按验收清单过一遍再重新上线；把触发原因记下来。
+
+      **失分点**：线上直接手改代码；不回滚硬修；回滚完不验证。
+    source: manual
+
+  - id: FS-S0-22
+    module_id: S0
+    kp_id: KP-S0-01
+    category: 全栈交付·S0 开工准备
+    type: 单选
+    difficulty: easy
+    level: 1
+    title: "本地提交推到远端用哪条命令"
+    body_md: |
+      你在本地已经 `git commit` 了，想把提交发到 GitHub 的 main 分支，用哪条命令？
+    options:
+      - "`git commit`"
+      - "`git push`"
+      - "`git pull`"
+      - "`git clone`"
+    answer: "B"
+    explanation_md: |
+      **答案 B。** `commit` 只把改动记在本地仓库；`push` 才把本地提交推到远端；`pull` 是拉远端更新；`clone` 是第一次把整个仓库拷到本机。
+    source: manual
+
+  - id: FS-S0-23
+    module_id: S0
+    kp_id: KP-S0-02
+    category: 全栈交付·S0 开工准备
+    type: 判断
+    difficulty: easy
+    level: 1
+    title: ".env.local 该提交进 git 吗"
+    body_md: |
+      判断下列说法是否正确：
+
+      为了让团队共享配置，`.env.local` 应该提交进 git 仓库。
+    options:
+      - "正确"
+      - "错误"
+    answer: "B"
+    explanation_md: |
+      **错误。** `.env.local` 里是真密钥和本机配置，必须在 `.gitignore` 里。团队共享的是 `.env.example`（只有变量名和占位说明，无真值）。
+    source: manual
+
+  - id: FS-S0-24
+    module_id: S0
+    kp_id: KP-S0-03
+    category: 全栈交付·S0 开工准备
+    type: 单选
+    difficulty: easy
+    level: 1
+    title: "没登录 vs 没权限各用哪个状态码"
+    body_md: |
+      接口里要表达「没登录」和「登录了但没权限」，分别用哪两个状态码？
+    options:
+      - "401 / 403"
+      - "403 / 401"
+      - "404 / 500"
+      - "200 / 400"
+    answer: "A"
+    explanation_md: |
+      **答案 A。** 401 Unauthorized = 没认证（不知道你是谁）；403 Forbidden = 认证过了但没权限（知道你是谁，不让你做）。常考混淆点：401 不是「没权限」，403 不是「没登录」。
+    source: manual
+
+  - id: FS-S0-25
+    module_id: S0
+    kp_id: KP-S0-04
+    category: 全栈交付·S0 开工准备
+    type: 判断
+    difficulty: medium
+    level: 2
+    title: "加列为什么写 if not exists"
+    body_md: |
+      判断下列说法是否正确：
+
+      迁移 SQL 里写 `alter table x add column if not exists y text` 是为了让这条语句可以重复执行不报错。
+    options:
+      - "正确"
+      - "错误"
+    answer: "A"
+    explanation_md: |
+      **正确。** 迁移脚本往往要跑多次（失败重试、换环境重放），加了 `if not exists` 第二次跑不会因为「列已存在」失败。幂等是迁移脚本的基本要求。
+    source: manual
+
+  - id: FS-S0-26
+    module_id: S0
+    kp_id: KP-S0-05
+    category: 全栈交付·S0 开工准备
+    type: 单选
+    difficulty: easy
+    level: 1
+    title: "什么叫回归测试"
+    body_md: |
+      「回归测试」的意思是？
+    options:
+      - "重新跑一遍新写的功能"
+      - "改了新功能之后，把旧功能的关键路径再测一遍，确认没被改坏"
+      - "把出过 bug 的地方再测一遍"
+      - "把测试环境重置一遍"
+    answer: "B"
+    explanation_md: |
+      **答案 B。** 回归 = 确认这次改动没把原来好用的功能弄坏。做法：把旧功能的关键路径列成清单（加上这次改动的路径），每次改完照着跑，结果留证据。
     source: manual

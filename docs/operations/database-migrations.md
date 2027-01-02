@@ -104,6 +104,24 @@ MCP、数据库密码和 GitHub 自动部署都能改生产库，所以约束不
 
 ## 事实记录
 
+- 2027-01-02：**给 `fullstack-delivery` 加「阶段四 · 自建服务器」模块 + 4 篇讲义 + 32 道题**。
+  改了什么：纯数据写入，无 DDL。`learning_topics`（total_hours 96 → 128，deadline 仍 2027-03-11）；
+  `learning_modules` 新增 `S4`（order 5、planned_hours 32、weight 0.25），S0–S3 的 weight 按工时重算为
+  0.0937 / 0.1563 / 0.2187 / 0.2813（合计 1）；`knowledge_points` 新增 4 行 `KP-S4-01`…`KP-S4-04`
+  （连服务器 / 服务器运维 / 自建部署 / 数据库维护，各带一篇 1500 字级讲义）；
+  `practice_questions` 新增 32 行：`FS-S4-01`…`FS-S4-24`（每知识点 2 单选 + 2 判断 + 2 实操）
+  与 `FS-S0-19`…`FS-S0-26`（阶段零补题：部署 3 道 + 其余 5 个知识点各 1 道）。
+  讲义不进库：`npm run gen:topic-notes` 重生成 `src/lib/learning/topic-notes.generated.ts`（49 → 53 篇）。
+  为什么：用户 2026-12-31 / 2027-01-02 反馈讲义偏薄、习题偏少，并要求补部署一侧——
+  怎么连服务器、服务器怎么运维、怎么打包部署到服务器、服务器上的数据库怎么维护。
+  谁同意：用户原话「关于部署那块能不能多讲讲……也包括习题，也是比较少，可以多出一些」。
+  怎么应用：`node --env-file=.env.local scripts/import-topic-pack.mjs docs/learning/topics/fullstack-delivery.yaml`
+  回滚：`delete from public.practice_questions where topic_id='fullstack-delivery' and (id like 'FS-S4-%' or id ~ '^FS-S0-(19|2[0-6])$');`
+  再删 `knowledge_points` 里 `KP-S4-%` 与 `learning_modules` 里 `S4` 行，`total_hours` 改回 96、
+  S0–S3 权重改回 0.125 / 0.2083 / 0.2917 / 0.375；更简单是 checkout 上一版 yaml 重跑导入器（注意删掉多出的 S4 行）。
+  验完的结果：REST 只读核对 `practice_questions` 68（S4 24）、`knowledge_points` 16、`learning_modules` 5、
+  `total_hours=128`、deadline 仍 2027-03-11；`npm run check:fast` 912/912；导入器 `--dry-run` 通过。
+
 - 2026-12-31：**给 `fullstack-delivery` 补「阶段零 · 开工准备」模块 + 18 道基础题 + 6 份实操自检清单**。
   改了什么：纯数据写入，无 DDL。`learning_topics`（total_hours 84 → 96，deadline 不变）；
   `learning_modules` 新增 `S0` 阶段零（12h、in_diagnostic=false），原 S1–S3 的 order 1–3 → 2–4、
